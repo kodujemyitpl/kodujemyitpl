@@ -406,3 +406,13 @@ footer {
     font-size: 13px;
   }
 }
+.analysis-link {
+  display: inline-block;
+  margin-top: 1.4rem;
+  color: var(--bright);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.analysis-link:hover {
+  color: white;
+}

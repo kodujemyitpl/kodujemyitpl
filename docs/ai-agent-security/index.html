@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI agent security across subsidiaries | Marcin Słowiński</title>
+    <meta
+      name="description"
+      content="How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record."
+    />
+    <meta name="theme-color" content="#02111e" />
+    <meta name="referrer" content="no-referrer" />
+    <link
+      rel="canonical"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+    />
+    <link
+      rel="alternate"
+      hreflang="pl"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+    />
+    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="AI agent security across subsidiaries | Marcin Słowiński"
+    />
+    <meta
+      property="og:description"
+      content="How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record."
+    />
+    <meta
+      property="og:url"
+      content="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+    />
+    <meta
+      property="og:image"
+      content="https://kodujemyitpl.github.io/kodujemyitpl/falcon.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="A falcon, Marcin Słowiński’s avatar"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Should you roll out the AI agent to a second subsidiary?",
+        "description": "How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/",
+        "datePublished": "2026-12-30",
+        "author": {
+          "@type": "Person",
+          "@id": "https://kodujemyitpl.github.io/kodujemyitpl/#marcin-slowinski",
+          "name": "Marcin Słowiński",
+          "url": "https://kodujemyitpl.github.io/kodujemyitpl/",
+          "sameAs": ["https://github.com/kodujemyitpl"]
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="../profile.css" />
+    <link rel="stylesheet" href="../article.css" />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header>
+      <nav class="wrap" aria-label="Main navigation">
+        <a class="mark" href="../" aria-label="Profile">M<span>/</span>S</a>
+        <a href="../#expertise">Expertise</a>
+        <a href="../#projects">Resources</a>
+        <a href="#contact">Contact</a>
+        <a
+          class="language"
+          href="../pl/bezpieczenstwo-agentow-ai/"
+          lang="pl"
+          hreflang="pl"
+          >Polski <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <article>
+        <div class="opening reading">
+          <p class="topic">AI agent security</p>
+          <h1>Should you roll out the AI agent to a second subsidiary?</h1>
+          <div class="byline">
+            <a rel="author" href="../"
+              ><img src="../favicon.png" width="40" height="40" alt="" />Marcin
+              Słowiński</a
+            >
+            <time datetime="2026-12-30">30 December 2026</time>
+          </div>
+        </div>
+        <div class="light">
+          <div class="reading essay">
+            <aside>
+              <p>
+                This hypothetical decision illustrates a question for the
+                executive sponsor, CIO and security lead. If we keep the model
+                and change the account it uses, which parts of the pilot
+                evidence still apply?
+              </p>
+            </aside>
+            <p>
+              <strong
+                >I would pause the rollout if the agent could change records
+                across the group when approval covers a single
+                subsidiary.</strong
+              >
+              The original pilot can continue while its approved conditions
+              hold.
+            </p>
+            <h2>What is the board authorizing?</h2>
+            <p>
+              At subsidiary A, an AI agent categorizes support tickets, assigns
+              a team and drafts a reply. An employee decides whether to send it.
+              Subsidiary B wants the same workflow. Its integration uses a
+              service account that can also close tickets in every company in
+              the group.
+            </p>
+            <p>
+              I would ask for two numbers before approving the rollout. How many
+              minutes does each ticket take once staff review and corrections
+              are included? How many subsidiaries can the new account write to?
+              The first number informs the investment decision. The second tells
+              us how far an error could spread.
+            </p>
+            <h2>Four questions for the rollout review</h2>
+            <div class="review">
+              <section>
+                <h3>Can B reproduce the business benefit?</h3>
+                <div>
+                  <p><strong>Process owner</strong></p>
+                  <p>
+                    B’s baseline, cost of review and corrections, and the
+                    threshold for further investment.
+                  </p>
+                </div>
+              </section>
+              <section>
+                <h3>Which actions have we authorized?</h3>
+                <div>
+                  <p><strong>Application owner</strong></p>
+                  <p>
+                    Permitted changes, explicit exclusions and the service
+                    account in scope.
+                  </p>
+                </div>
+              </section>
+              <section>
+                <h3>Does the application enforce those limits?</h3>
+                <div>
+                  <p><strong>Integration and security teams</strong></p>
+                  <p>
+                    Test records from an isolated environment with synthetic
+                    data, including the final state of each ticket.
+                  </p>
+                </div>
+              </section>
+              <section>
+                <h3>Who can stop the workflow?</h3>
+                <div>
+                  <p><strong>Operations lead</strong></p>
+                  <p>
+                    Results of a shutdown exercise, the manual fallback and a
+                    named person with authority to restart.
+                  </p>
+                </div>
+              </section>
+            </div>
+            <p>
+              For this example, I would ask for evidence of three outcomes.
+              Changing a ticket category in B succeeds. The same change in A is
+              denied and the ticket stays untouched. Closing a ticket in B is
+              denied as well. The team should be able to show that the ticketing
+              system enforces those restrictions.
+              <a
+                href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+                >OWASP describes the risks of excessive permissions and autonomy
+                in AI agents</a
+              >.
+            </p>
+            <h2>Suggested decision record</h2>
+            <blockquote>
+              <p>
+                Continue the existing pilot in A. Authorize testing with
+                synthetic records in B. Before production access is granted, the
+                application owner will present the revised account permissions
+                and the security and operations teams will confirm test results.
+                The sponsor will review B’s cost per ticket before funding the
+                next phase. Any subsequent change in access scope triggers a
+                fresh review.
+              </p>
+            </blockquote>
+            <p>
+              Record names, due dates and the expiry date of the authorization
+              at the meeting. The
+              <a
+                href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/AI-DEPLOYMENT-REVIEW.md"
+                >enterprise AI deployment review template</a
+              >
+              includes a fuller decision record for the programme.
+            </p>
+          </div>
+        </div>
+      </article>
+      <section id="contact" class="reading closer">
+        <h2>Discuss a rollout</h2>
+        <p>
+          <strong>Planning a rollout across subsidiaries?</strong>
+          <a href="mailto:kodujemyit@gmail.com">Email me</a> with the decision
+          you face, what the agent would be allowed to do and who owns the
+          process. Please keep customer records and infrastructure details
+          inside your organization.
+        </p>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="../">Marcin Słowiński</a
+      ><a href="https://github.com/kodujemyitpl">GitHub</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

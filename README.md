@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
-  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/">Website</a>
+  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/">Enterprise AI and cybersecurity</a>
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Profil po polsku</a>
   &nbsp; · &nbsp; <a href="AI-DEPLOYMENT-REVIEW.md">AI deployment review ↗</a>
 </p>
@@ -10,6 +10,8 @@
 **I’m Marcin Słowiński. I lead AI deployments in large organizations.** I work with executive sponsors, business owners, engineering teams and security leaders to decide where AI creates value, how to manage the risk and when a system is ready for production.
 
 My background spans software engineering, infrastructure and **IT/OT cybersecurity**. I stay involved in the technical decisions behind an AI strategy, from the identity an agent uses to the controls that let an operations team stop it.
+
+Po polsku · [Wdrażanie AI w dużych organizacjach i cyberbezpieczeństwo IT/OT](https://kodujemyitpl.github.io/kodujemyitpl/pl/)
 
 ## Enterprise AI leadership
 
@@ -21,11 +23,13 @@ My background spans software engineering, infrastructure and **IT/OT cybersecuri
 
 **Delivery and adoption.** I coordinate the move from pilot to production, including evaluation, phased rollout, staff readiness and ownership after launch. I track whether the change improves the business process that justified the investment.
 
-## A decision I care about
+## AI agent security across subsidiaries
 
 A pilot performs well in one division. A second division wants to use the same agent, but its service account can change records across the entire group. **Would I authorize the rollout?**
 
 I would keep the existing scope, narrow the new permissions and require evidence that the agent cannot cross the division boundary. The original evaluation still tells us something about model quality. It tells us very little about this new operational risk.
+
+[Four questions for the CIO and CISO before expanding an AI rollout](https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/)
 
 [Read my enterprise AI deployment review](AI-DEPLOYMENT-REVIEW.md) · [Polska wersja dokumentu](OCENA-WDROZENIA-AI.md)
 

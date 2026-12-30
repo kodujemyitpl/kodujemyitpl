@@ -1,0 +1,155 @@
+.reading {
+  width: min(840px, 88%);
+  margin-inline: auto;
+}
+.opening {
+  padding-block: clamp(42px, 6vw, 82px);
+}
+.topic {
+  color: var(--bright);
+  font-size: 1.15rem;
+  font-weight: 550;
+}
+.opening h1 {
+  font-size: clamp(2.15rem, 5.4vw, 4.65rem);
+  line-height: 1.045;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  margin: 20px 0 38px;
+}
+.byline,
+.byline a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.byline {
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.byline img {
+  border-radius: 50%;
+}
+.byline a {
+  color: white;
+  font-weight: 600;
+}
+time {
+  color: var(--dim);
+  font-size: 0.94rem;
+}
+.essay,
+.closer {
+  padding-block: clamp(48px, 5.4vw, 80px);
+  font-size: clamp(1.065rem, 1.38vw, 1.25rem);
+  line-height: 1.65;
+}
+.essay p,
+.closer p {
+  max-width: 68ch;
+}
+.essay > p + p {
+  margin-top: 1.15em;
+}
+.essay > aside {
+  font-size: 0.965rem;
+  color: #355363;
+  margin-bottom: 1.7rem;
+}
+.essay h2,
+.closer h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.85rem);
+  margin: 1.5em 0 0.65em;
+}
+.essay a {
+  color: var(--green);
+  font-weight: 550;
+}
+.essay a:hover {
+  color: var(--ink);
+}
+.review {
+  margin: 2rem auto;
+  border-bottom: 1px solid #b8c7ce;
+}
+.review section {
+  border-top: 1px solid #b8c7ce;
+  padding: 1.5em 0;
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 4%;
+}
+.review h3 {
+  max-width: 100%;
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  line-height: 1.2;
+}
+.review p {
+  font-size: 1rem;
+}
+.review strong {
+  color: var(--green);
+}
+blockquote {
+  font:
+    clamp(1.32rem, 2vw, 1.62rem) / 1.55 Georgia,
+    serif;
+  margin: 1.3em 0;
+  border-left: 4px solid var(--green);
+  padding-left: clamp(15px, 2.5vw, 36px);
+}
+.closer h2 {
+  margin-top: 0;
+}
+.closer a {
+  color: var(--bright);
+}
+footer a:first-child {
+  margin-right: auto;
+}
+@media (max-width: 650px) {
+  .opening h1 {
+    text-wrap: pretty;
+  }
+  .review section {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .byline {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media print {
+  :root,
+  .light,
+  .byline a,
+  .topic,
+  time,
+  .closer a,
+  .essay a {
+    color: #111;
+    background: white;
+  }
+  header,
+  footer,
+  .byline img {
+    display: none;
+  }
+  .reading {
+    width: 100%;
+    padding: 1rem 0;
+    font-size: 11pt;
+  }
+  .opening h1 {
+    font-size: 26pt;
+  }
+  .review section,
+  blockquote {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

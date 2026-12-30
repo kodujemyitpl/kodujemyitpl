@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
-  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/pl/">Strona</a>
+  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/pl/">Wdrażanie AI i cyberbezpieczeństwo IT/OT</a>
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl">English profile</a>
   &nbsp; · &nbsp; <a href="OCENA-WDROZENIA-AI.md">Ocena gotowości do wdrożenia AI ↗</a>
 </p>
@@ -11,7 +11,7 @@
 
 Łączę doświadczenie w inżynierii oprogramowania, infrastrukturze i **cyberbezpieczeństwie IT/OT**. Angażuję się w decyzje techniczne, od wyboru konta, z którego działa agent AI, po mechanizm pozwalający zespołowi operacyjnemu zatrzymać jego działania.
 
-## Zakres odpowiedzialności
+## Wdrażanie AI w dużych organizacjach
 
 **Strategia AI i priorytety inwestycyjne.** Pomagam zarządom porównać inicjatywy różnych działów. Dla każdej określamy, kto odpowiada za wynik biznesowy, jak go zmierzymy i kiedy warto rozszerzyć wdrożenie, zmienić kierunek lub zakończyć finansowanie.
 
@@ -21,11 +21,13 @@
 
 **Prowadzenie wdrożenia.** Koordynuję przejście od pilotażu do produkcji. Obejmuje to ocenę jakości, etapowe uruchomienie, przygotowanie pracowników i przekazanie systemu do utrzymania. Po starcie sprawdzam, czy zmienił się wynik biznesowy, który uzasadniał inwestycję.
 
-## Przykład decyzji wdrożeniowej
+## Bezpieczeństwo agentów AI w grupie spółek
 
 Pilotaż w jednej spółce przynosi dobre wyniki. Druga spółka chce uruchomić tego samego agenta, ale jej konto techniczne może zmieniać dane całej grupy. **Czy zgodziłbym się na rozszerzenie wdrożenia?**
 
 Pozostawiłbym obecny zakres. Rozszerzenie uzależniłbym od ograniczenia uprawnień i testu potwierdzającego, że agent nie może zmienić danych innej spółki. Wyniki pilotażu mówią wiele o jakości modelu. Nie rozstrzygają, czy nowe uprawnienia są właściwe.
+
+[Jak ocenić uprawnienia agenta AI przed wdrożeniem w kolejnej spółce](https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/)
 
 [Moje kryteria oceny gotowości do wdrożenia AI](OCENA-WDROZENIA-AI.md) · [English version](AI-DEPLOYMENT-REVIEW.md)
 

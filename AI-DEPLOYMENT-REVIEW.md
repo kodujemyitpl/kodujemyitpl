@@ -35,6 +35,8 @@ This is a reusable decision record for a leadership team reviewing an AI system.
 >
 > **Next review.** Engineering supplies the test record. Security verifies the boundary. The business sponsor and operations lead reconsider the expansion before access changes.
 
+[Four questions for the CIO and CISO before expanding an AI rollout](https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/)
+
 ## 4. Copy this record into the meeting notes
 
 ```text
