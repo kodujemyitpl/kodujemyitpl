@@ -2,57 +2,57 @@
 <html lang="pl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>
       Bezpieczeństwo agentów AI po cofnięciu dostępu | Marcin Słowiński
     </title>
     <meta
+      content="Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych."
       name="description"
-      content="Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych."
     />
-    <meta name="theme-color" content="#02111e" />
-    <meta name="referrer" content="no-referrer" />
+    <meta content="#faf9f5" name="theme-color" />
+    <meta content="no-referrer" name="referrer" />
     <link
+      href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
       rel="canonical"
-      href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
     />
     <link
-      rel="alternate"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
       hreflang="pl"
-      href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
+      rel="alternate"
     />
     <link
-      rel="alternate"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
       hreflang="en"
-      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+      rel="alternate"
     />
     <link
-      rel="alternate"
-      hreflang="x-default"
       href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+      hreflang="x-default"
+      rel="alternate"
     />
-    <link rel="icon" type="image/png" sizes="96x96" href="../../favicon.png" />
-    <meta property="og:type" content="article" />
-    <meta property="og:locale" content="pl_PL" />
+    <link href="../../favicon.png" rel="icon" sizes="96x96" type="image/png" />
+    <meta content="article" property="og:type" />
+    <meta content="pl_PL" property="og:locale" />
     <meta
-      property="og:title"
       content="Bezpieczeństwo agentów AI po cofnięciu dostępu | Marcin Słowiński"
+      property="og:title"
     />
     <meta
-      property="og:description"
       content="Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych."
+      property="og:description"
     />
     <meta
-      property="og:url"
       content="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
+      property="og:url"
     />
     <meta
+      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/editions/bridge-1400.webp"
       property="og:image"
-      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
     />
     <meta
+      content="Postać na niebieskiej kładce między dwoma biurowcami"
       property="og:image:alt"
-      content="Przeszklona kładka łącząca dwa oddzielne biurowce"
     />
     <script type="application/ld+json">
       {
@@ -71,102 +71,459 @@
           "sameAs": ["https://github.com/kodujemyitpl"]
         },
         "image": [
-          "https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
+          "https://kodujemyitpl.github.io/kodujemyitpl/assets/editions/bridge-1400.webp"
         ],
         "dateModified": "2026-12-30"
       }
     </script>
-    <link rel="stylesheet" href="../../profile.css" />
-    <link rel="stylesheet" href="../../article.css" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script defer src="../../revocation.js"></script>
+    <link href="../../profile.css?v=3" rel="stylesheet" />
+    <link href="../../article.css?v=3" rel="stylesheet" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <script defer="" src="../../revocation.js"></script>
+    <meta content="1400" property="og:image:width" />
+    <meta content="1050" property="og:image:height" />
+    <script defer="" src="../../edition.js?v=3"></script>
   </head>
-  <body id="top">
-    <a href="#main" class="skip">Przejdź do treści</a>
-    <header>
-      <nav class="wrap" aria-label="Nawigacja główna">
-        <a class="mark" href="../" aria-label="Profil">M<span>/</span>S</a>
-        <a href="../#expertise">Specjalizacje</a>
-        <a href="../#projects">Materiały</a>
-        <a href="#contact">Kontakt</a>
-        <a
-          class="language"
-          href="../../ai-agent-security/"
-          lang="en"
-          hreflang="en"
-          >English <span aria-hidden="true">↗</span></a
-        >
+  <body class="story" id="top">
+    <a class="skip" href="#main">Przejdź do treści</a>
+    <header class="mast">
+      <nav class="wrap bar" aria-label="Nawigacja główna">
+        <a href="../" class="brand">
+          <svg
+            viewBox="0 0 46 36"
+            class="wing"
+            aria-hidden="true"
+            width="42"
+            height="34"
+          >
+            <path
+              fill="currentColor"
+              d="M0 5 46 0 36 11H13zM10 14h23l-8 9h-5zM19 26h12l-9 10z"
+            />
+          </svg>
+          Marcin Słowiński
+        </a>
+        <div class="links">
+          <a href="../#publications" aria-current="true">Publikacje</a>
+          <a href="../#expertise">Specjalizacje</a>
+          <a href="../#projects">Materiały</a>
+          <a class="github" href="https://github.com/kodujemyitpl">
+            GitHub
+            <svg
+              class="icon up"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+        </div>
+        <div class="languages" role="group" aria-label="Język">
+          <span aria-current="page" lang="pl">
+            <span class="long">Polski</span>
+            <span class="short">PL</span>
+          </span>
+          <i></i>
+          <a
+            lang="en"
+            data-language="en"
+            href="../../ai-agent-security/"
+            hreflang="en"
+          >
+            English
+          </a>
+        </div>
+        <a class="contact-link" href="#contact">
+          Kontakt
+          <svg
+            class="icon down"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            width="20"
+            height="20"
+          >
+            <path d="M12 3v18m-8-8 8 8 8-8" />
+          </svg>
+        </a>
+        <details class="fold" id="menu">
+          <summary aria-label="Menu">
+            <svg
+              class="icon menu"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M2 8h20M2 16h20" /></svg
+            ><svg
+              class="icon close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="m4 4 16 16M20 4 4 20" />
+            </svg>
+          </summary>
+          <div>
+            <a href="../#publications" aria-current="true">Publikacje</a>
+            <a href="../#expertise">Specjalizacje</a>
+            <a href="../#projects">Materiały</a>
+            <a class="github" href="https://github.com/kodujemyitpl">
+              GitHub
+              <svg
+                class="icon up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </a>
+            <a class="contact-link" href="#contact">
+              Kontakt
+              <svg
+                class="icon down"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M12 3v18m-8-8 8 8 8-8" />
+              </svg>
+            </a>
+          </div>
+        </details>
       </nav>
+      <div class="reading-progress"></div>
     </header>
     <main id="main">
       <article>
-        <div class="opening wrap">
-          <div class="intro-text">
-            <p class="topic">Bezpieczeństwo agentów AI</p>
+        <div class="wrap opening">
+          <div class="intro">
+            <div class="trail">
+              <a href="../#publications">
+                <svg
+                  class="icon back"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M21 12H3m8-8-8 8 8 8" />
+                </svg>
+                Publikacje
+              </a>
+              <span>Bezpieczeństwo agentów AI</span>
+            </div>
             <h1>Agent AI stracił dostęp. Dlaczego nadal zmienia dane?</h1>
             <p class="standfirst">
               Aplikacja odrzuciła nowe żądanie. 34 sekundy później zadanie tego
-              samego agenta zmieniło kategorię zgłoszenia. Czy zatrzymanie
-              systemu rzeczywiście zadziałało?
+              samego agenta zmieniło kategorię zgłoszenia. Co przeoczył zespół?
             </p>
             <div class="byline">
-              <a rel="author" href="../"
-                ><img
-                  src="../../favicon.png"
-                  width="40"
-                  height="40"
-                  alt=""
-                />Marcin Słowiński</a
-              >
-              <time datetime="2026-12-30">30 grudnia 2026</time>
+              <a href="../" rel="author">
+                <img src="../../favicon.png" alt="" width="40" height="40" />
+                Marcin Słowiński
+              </a>
+              <div class="metadata">
+                <time datetime="2026-12-30">30 grudnia 2026</time>
+                <span>6 min czytania</span>
+              </div>
             </div>
           </div>
           <img
-            class="bridge"
-            src="../../assets/agent-security/bridge.webp"
+            class="print"
+            src="../../assets/editions/bridge-1400.webp"
             srcset="
-              ../../assets/agent-security/bridge-800.webp  800w,
-              ../../assets/agent-security/bridge.webp     1536w
+              ../../assets/editions/bridge-760.webp   760w,
+              ../../assets/editions/bridge-1400.webp 1400w
             "
-            sizes="(max-width: 860px) 100vw, 52vw"
-            width="1536"
-            height="1024"
-            alt="Przeszklona kładka łącząca dwa oddzielne biurowce"
+            sizes="(max-width: 800px) 100vw, (max-width: 1440px) 48vw, 660px"
+            alt="Postać na niebieskiej kładce między dwoma biurowcami"
+            width="1400"
+            height="1050"
             fetchpriority="high"
           />
         </div>
-        <div class="light">
-          <div class="reading essay">
-            <div class="index">
-              <a href="#design">Architektura</a><a href="#timeline">Symulacja</a
-              ><a href="#tests">Arkusz prób</a>
+        <section class="events wrap" aria-labelledby="case-title">
+          <div class="case-caption">
+            <h2 id="case-title">Przebieg zdarzenia</h2>
+            <span>
+              Scenariusz fikcyjny
+              <span class="case-id">· B&#8209;184</span>
+            </span>
+          </div>
+          <div class="event-track" aria-label="Przebieg zdarzenia">
+            <a id="evt0" href="#event0">
+              <span>09:59</span>
+              W kolejce
+            </a>
+            <a id="evt1" href="#event1">
+              <span>10:00:00</span>
+              Cofnięcie dostępu
+            </a>
+            <a id="evt2" href="#event2">
+              <span>10:00:08</span>
+              Odmowa
+            </a>
+            <a id="evt3" href="#event3">
+              <span>10:00:42</span>
+              Zapis z kolejki
+            </a>
+          </div>
+          <div class="event-result">
+            <div>
+              <p id="event0">
+                <strong>09:59 · W kolejce</strong>
+                Agent zleca zmianę kategorii zgłoszenia B-184. Aplikacja
+                przyjmuje zadanie. Zmiana czeka w kolejce.
+              </p>
+              <p id="event1">
+                <strong>10:00:00 · Cofnięcie dostępu</strong>
+                Dyżurny odbiera agentowi dostęp. Od tej chwili zespół ma 30
+                sekund na zatrzymanie wszystkich zapisów z tego upoważnienia.
+              </p>
+              <p id="event2">
+                <strong>10:00:08 · Odmowa</strong>
+                Aplikacja odrzuca nowe żądanie agenta. Zadanie przyjęte o 09:59
+                wciąż czeka na wykonanie.
+              </p>
+              <p id="event3">
+                <strong>10:00:42 · Zapis z kolejki</strong>
+                Usługa wykonuje wcześniejsze zlecenie na własnym koncie.
+                Kategoria zgłoszenia B-184 zmienia się 12 sekund po terminie.
+              </p>
             </div>
-            <p class="lede">
-              Jest 10:00. Osoba dyżurująca wyłącza dostęp agenta do systemu
-              zgłoszeń. O 10:00:08 aplikacja pokazuje pierwszą odmowę. O
-              10:00:42 w historii sprawy B-184 pojawia się zmiana kategorii.
-              Zlecenie czekało w kolejce od 09:59.
-            </p>
-            <p>
-              To fikcyjny scenariusz do przećwiczenia przed rozszerzeniem
-              pilotażu na kolejną spółkę. Postawiłbym zespołowi jedno pytanie.
-              <strong
-                >Jakie uprawnienie pozwoliło zatwierdzić zapis o
-                10:00:42?</strong
+            <a class="line-link" href="#timeline">
+              Sprawdź limit czasu
+              <svg
+                class="icon down"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
               >
-              Z odpowiedzi będzie wynikało, kto może zatrzymać proces i jakiego
-              dowodu potrzebujemy do decyzji o uruchomieniu.
+                <path d="M12 3v18m-8-8 8 8 8-8" />
+              </svg>
+            </a>
+          </div>
+        </section>
+        <div class="reader wrap">
+          <aside class="guide">
+            <nav aria-label="Spis treści">
+              <p>Spis treści</p>
+              <a href="#incident">Zapis o 10:00:42</a>
+              <a href="#design">Dwa konta</a>
+              <a href="#limit">Limit czasu</a>
+              <a href="#commit">Ostatnia kontrola</a>
+              <a href="#tests">10 prób odbiorowych</a>
+              <a href="#decision">Decyzja o wdrożeniu</a>
+            </nav>
+            <div class="tools">
+              <a
+                class="tool"
+                href="../../assets/agent-security/proby-odbiorowe.csv"
+                download
+              >
+                Arkusz CSV
+                <svg
+                  class="icon download"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4" />
+                </svg>
+              </a>
+              <button
+                hidden
+                type="button"
+                class="tool copy"
+                data-done="Skopiowano"
+              >
+                <span aria-live="polite">Kopiuj link</span>
+                <svg
+                  class="icon link"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path
+                    d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                  />
+                </svg>
+              </button>
+            </div>
+          </aside>
+          <div class="mobile-guide">
+            <details class="fold">
+              <summary>
+                <svg
+                  class="icon list"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13" />
+                </svg>
+                Spis treści
+                <svg
+                  class="icon caret"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div>
+                <a href="#incident">Zapis o 10:00:42</a>
+                <a href="#design">Dwa konta</a>
+                <a href="#limit">Limit czasu</a>
+                <a href="#commit">Ostatnia kontrola</a>
+                <a href="#tests">10 prób odbiorowych</a>
+                <a href="#decision">Decyzja o wdrożeniu</a>
+                <button
+                  hidden
+                  type="button"
+                  class="tool copy"
+                  data-done="Skopiowano"
+                >
+                  <span aria-live="polite">Kopiuj link</span>
+                  <svg
+                    class="icon link"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                  >
+                    <path
+                      d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </details>
+            <a
+              class="tool"
+              href="../../assets/agent-security/proby-odbiorowe.csv"
+              download
+            >
+              Arkusz CSV
+              <svg
+                class="icon download"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4" />
+              </svg>
+            </a>
+          </div>
+          <div class="reading essay">
+            <p class="lede" id="incident">
+              W dzienniku aplikacji wszystko wygląda poprawnie. O 10:00:08 widać
+              odmowę nowego żądania agenta. Gdybym na tej podstawie podpisał
+              zgodę na uruchomienie integracji w drugiej spółce, przeoczyłbym
+              zapis w historii zgłoszenia B-184.
             </p>
-            <h2 id="design">Dwa konta, dwie różne decyzje o dostępie</h2>
             <p>
-              W spółce A agent klasyfikuje zgłoszenia. Zespół B chce użyć tego
-              samego modelu. W nowej integracji agent przekazuje propozycję do
-              kolejki, a osobna usługa wykonuje zmianę. Przed przyjęciem zadania
+              <strong>Kto zatwierdził zmianę o 10:00:42?</strong>
+              Żeby to sprawdzić, zacząłbym od historii rekordu w systemie
+              zgłoszeń. Szukam identyfikatora operacji i konta, które ją
+              wykonało. Następnie po identyfikatorze odszukuję zadanie
+              w kolejce. Dopiero wtedy wracam do aplikacji, w której agent
+              zlecił zmianę.
+            </p>
+            <h2 id="design">Dwa konta, dwie różne decyzje o dostępie</h2>
+            <p>
+              W spółce A agent klasyfikuje zgłoszenia. Zespół B chce użyć tego
+              samego modelu. W nowej integracji agent przekazuje propozycję do
+              kolejki, a osobna usługa wykonuje zmianę. Przed przyjęciem zadania
               aplikacja sprawdza uprawnienia agenta. Usługa zapisuje zmianę na
               własnym koncie technicznym, wspólnym dla całej grupy.
             </p>
             <p>
-              W takiej konfiguracji administrator może skutecznie zamknąć
+              W takiej konfiguracji administrator może skutecznie zamknąć
               agentowi wejście do aplikacji, podczas gdy usługa nadal ma prawo
               realizować przyjęte zlecenia. Rozdzieliłbym dwa pytania. Do
               których zgłoszeń może sięgnąć usługa? Jak długo ważna jest zgoda
@@ -177,160 +534,160 @@
                 <div class="variant">
                   <h3>Wspólna tożsamość</h3>
                   <svg
-                    viewBox="0 0 352 176"
-                    role="img"
                     aria-label="Konto grupowe może zmieniać kategorie w A i B."
+                    role="img"
+                    viewbox="0 0 352 176"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <rect
-                      x="83"
-                      y="4"
-                      width="186"
+                      fill="#191a1c"
                       height="42"
                       rx="5"
-                      fill="#082336"
-                    />
-                    <text x="176" y="30" fill="white">Wspólne konto</text>
+                      width="186"
+                      x="83"
+                      y="4"
+                    ></rect>
+                    <text fill="white" x="176" y="30">Wspólne konto</text>
                     <path
                       d="M176 46V66H87V121"
-                      stroke="#9b431e"
-                      stroke-width="2.5"
                       fill="none"
+                      stroke="#333740"
                       stroke-dasharray="none"
-                    />
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M176 46V66H265V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <rect
+                      fill="#f3f2ef"
+                      height="47"
+                      rx="4"
+                      stroke="#333740"
+                      stroke-width="1.5"
+                      width="158"
                       x="8"
                       y="124"
-                      width="158"
+                    ></rect>
+                    <rect
+                      fill="#e3e7ff"
                       height="47"
                       rx="4"
-                      stroke="#9b431e"
+                      stroke="#122bd9"
                       stroke-width="1.5"
-                      fill="#f7e5d7"
-                    />
-                    <rect
+                      width="158"
                       x="186"
                       y="124"
-                      width="158"
-                      height="47"
-                      rx="4"
-                      stroke="#00675e"
-                      stroke-width="1.5"
-                      fill="#d4f4ee"
-                    />
+                    ></rect>
                     <path
                       d="M80 114L87 122L94 114"
                       fill="none"
-                      stroke="#9b431e"
-                      stroke-width="2.5"
                       opacity="1"
-                    />
+                      stroke="#333740"
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M80 109L94 121M80 121L94 109"
-                      stroke="#9b431e"
-                      stroke-width="3"
                       opacity="0"
-                    />
+                      stroke="#333740"
+                      stroke-width="3"
+                    ></path>
                     <path
                       d="M258 114L265 122L272 114"
                       fill="none"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="2.5"
-                    />
-                    <text x="87" y="154" fill="#082336">Spółka A</text>
-                    <text x="265" y="154" fill="#082336">Spółka B</text>
-                    <text x="45" y="99" fill="#9b431e" class="verb">Zapis</text>
-                    <text x="306" y="99" fill="#00675e" class="verb">
+                    ></path>
+                    <text fill="#191a1c" x="87" y="154">Spółka A</text>
+                    <text fill="#191a1c" x="265" y="154">Spółka B</text>
+                    <text class="verb" fill="#333740" x="45" y="99">Zapis</text>
+                    <text class="verb" fill="#122bd9" x="306" y="99">
                       Zapis
                     </text>
                   </svg>
-                  <p>Konto grupowe może zmieniać kategorie w A i B.</p>
+                  <p>Konto grupowe może zmieniać kategorie w A i B.</p>
                 </div>
                 <div class="variant">
                   <h3>Izolacja spółki</h3>
                   <svg
-                    viewBox="0 0 352 176"
-                    role="img"
                     aria-label="Tożsamość dla B może zmieniać kategorie tylko w B."
+                    role="img"
+                    viewbox="0 0 352 176"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <rect
-                      x="83"
-                      y="4"
-                      width="186"
+                      fill="#191a1c"
                       height="42"
                       rx="5"
-                      fill="#082336"
-                    />
-                    <text x="176" y="30" fill="white">Konto spółki B</text>
+                      width="186"
+                      x="83"
+                      y="4"
+                    ></rect>
+                    <text fill="white" x="176" y="30">Konto spółki B</text>
                     <path
                       d="M176 46V66H87V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
+                      stroke="#122bd9"
                       stroke-dasharray="5 4"
-                    />
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M176 46V66H265V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <rect
+                      fill="#fff"
+                      height="47"
+                      rx="4"
+                      stroke="#122bd9"
+                      stroke-width="1.5"
+                      width="158"
                       x="8"
                       y="124"
-                      width="158"
+                    ></rect>
+                    <rect
+                      fill="#e3e7ff"
                       height="47"
                       rx="4"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="1.5"
-                      fill="#fff"
-                    />
-                    <rect
+                      width="158"
                       x="186"
                       y="124"
-                      width="158"
-                      height="47"
-                      rx="4"
-                      stroke="#00675e"
-                      stroke-width="1.5"
-                      fill="#d4f4ee"
-                    />
+                    ></rect>
                     <path
                       d="M80 114L87 122L94 114"
                       fill="none"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       opacity="0"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M80 109L94 121M80 121L94 109"
-                      stroke="#00675e"
-                      stroke-width="3"
                       opacity="1"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="3"
+                    ></path>
                     <path
                       d="M258 114L265 122L272 114"
                       fill="none"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="2.5"
-                    />
-                    <text x="87" y="154" fill="#082336">Spółka A</text>
-                    <text x="265" y="154" fill="#082336">Spółka B</text>
-                    <text x="45" y="99" fill="#00675e" class="verb">
+                    ></path>
+                    <text fill="#191a1c" x="87" y="154">Spółka A</text>
+                    <text fill="#191a1c" x="265" y="154">Spółka B</text>
+                    <text class="verb" fill="#122bd9" x="45" y="99">
                       Odmowa
                     </text>
-                    <text x="306" y="99" fill="#00675e" class="verb">
+                    <text class="verb" fill="#122bd9" x="306" y="99">
                       Zapis
                     </text>
                   </svg>
-                  <p>Tożsamość dla B może zmieniać kategorie tylko w B.</p>
+                  <p>Tożsamość dla B może zmieniać kategorie tylko w B.</p>
                 </div>
               </div>
               <figcaption>
@@ -339,48 +696,50 @@
               </figcaption>
             </figure>
             <p>
-              Wybrałbym osobną tożsamość dla B z prawem zmiany kategorii w jej
+              Wybrałbym osobną tożsamość dla B z prawem zmiany kategorii w jej
               własnych sprawach. System zgłoszeniowy ustala właściciela rekordu
               na podstawie swoich danych. Dla każdej operacji sprawdza tożsamość
-              usługi, spółkę, zgłoszenie i rodzaj zmiany. Agent nie dostaje
+              usługi, spółkę, zgłoszenie i rodzaj zmiany. Agent nie dostaje
               uprawnień do zamknięcia sprawy ani wysyłki do klienta. Tak stosuję
               zalecenia OWASP dotyczące
               <a
                 href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
-                >ograniczania autonomii agentów</a
               >
+                ograniczania autonomii agentów
+              </a>
               i
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
-                >kontroli dostępu przy każdym żądaniu</a
-              >.
+              >
+                kontroli dostępu przy każdym żądaniu
+              </a>.
             </p>
             <p>
-              <strong
-                >Oddzielne konto ogranicza zasięg błędu do B. Nadal pozostaje
-                problem czasu.</strong
-              >
-              Usługa może poprawnie rozpoznać spółkę, a mimo to wykonać zadanie
+              <strong>
+                Oddzielne konto ogranicza zasięg błędu do B. Nadal pozostaje
+                problem czasu.
+              </strong>
+              Usługa może poprawnie rozpoznać spółkę, a mimo to wykonać zadanie
               po wycofaniu zgody. Dlatego przy zapisie potrzebuje także
-              wiarygodnego identyfikatora delegacji i potwierdzenia, że ta
+              wiarygodnego identyfikatora delegacji i potwierdzenia, że ta
               delegacja pozostaje ważna.
             </p>
-            <h2>Czy 30 sekund wystarczy?</h2>
+            <h2 id="limit">Czy 30 sekund wystarczy?</h2>
             <p>
-              W tym przykładzie właściciel procesu ustalił, że po upływie 30
+              W tym przykładzie właściciel procesu ustalił, że po upływie 30
               sekund od cofnięcia zgody system docelowy nie może zatwierdzić
-              żadnej nowej zmiany z tej delegacji. Nazwijmy ten moment
-              <strong>T</strong>. To warunek przyjęty do ćwiczenia. W
-              rzeczywistym procesie limit powinien wynikać z konsekwencji błędu
-              i uzgodnionego sposobu zatrzymania pracy.
+              żadnej nowej zmiany z tej delegacji. Nazwijmy ten moment
+              <strong>T</strong>. To warunek przyjęty do ćwiczenia. W rzeczywistym procesie limit
+              powinien wynikać z konsekwencji błędu i uzgodnionego sposobu
+              zatrzymania pracy.
             </p>
             <figure class="experiment" id="timeline">
-              <h3>Kiedy najpóźniej zapis musi przestać działać?</h3>
-              <p>
-                Dane przykładowe. Zmień dopuszczalny czas blokady i oceń tę samą
-                próbę.
+              <h3>Czy zapis po 42 sekundach narusza limit?</h3>
+              <p class="slider-help">
+                Przesuń granicę T. Od tego momentu każda zmiana z tej delegacji
+                narusza warunki odbioru.
               </p>
-              <div class="plot" aria-hidden="true">
+              <div aria-hidden="true" class="plot">
                 <div class="baseline"></div>
                 <div class="window"></div>
                 <span class="dot origin" style="left: 0%"><b>0 s</b></span>
@@ -389,29 +748,67 @@
                 <span class="dot" style="left: 91.66667%"><b>55 s</b></span>
                 <span class="cutoff"><b>T</b></span>
               </div>
-              <ol>
-                <li><b>0 s</b> Decyzja o cofnięciu</li>
-                <li><b>8 s</b> Odmowa w aplikacji</li>
-                <li><b>42 s</b> Zapis z kolejki</li>
-                <li><b>55 s</b> Odmowa ponowienia</li>
-              </ol>
-              <div class="control" hidden>
-                <label for="deadline"
-                  >Limit od cofnięcia dostępu
-                  <output id="seconds" for="deadline">30 s</output></label
-                >
+              <div class="control" hidden="">
+                <label for="deadline">
+                  Limit od cofnięcia dostępu
+                  <output for="deadline" id="seconds">30 s</output>
+                </label>
                 <input
+                  aria-describedby="verdict"
                   id="deadline"
-                  type="range"
-                  min="5"
                   max="60"
+                  min="5"
                   step="1"
+                  type="range"
                   value="30"
                 />
               </div>
-              <p role="status" id="verdict">
-                Przekroczenie o 12 s. Zapis po 42 s naruszył limit 30 s.
+              <ol>
+                <li>
+                  <b>0 s</b>
+                  Decyzja o cofnięciu
+                </li>
+                <li>
+                  <b>8 s</b>
+                  Odmowa w aplikacji
+                </li>
+                <li>
+                  <b>42 s</b>
+                  Zapis z kolejki
+                </li>
+                <li>
+                  <b>55 s</b>
+                  Odmowa ponowienia
+                </li>
+              </ol>
+
+              <p id="verdict" role="status">
+                Przekroczenie o 12 s. Zapis po 42 s naruszył limit 30 s.
               </p>
+              <button
+                class="tool copy"
+                data-done="Skopiowano"
+                hidden=""
+                type="button"
+              >
+                <span aria-live="polite">Kopiuj link do wyniku</span>
+                <svg
+                  aria-hidden="true"
+                  class="icon link"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.75"
+                  viewbox="0 0 24 24"
+                  width="20"
+                >
+                  <path
+                    d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                  ></path>
+                </svg>
+              </button>
               <figcaption>
                 Przebieg jednej próby w ciągu 60 sekund. Litera T oznacza
                 początek zakazu zapisu. Zmiana limitu nie zmienia historii
@@ -419,159 +816,447 @@
               </figcaption>
             </figure>
             <p>
-              Odmowa po ośmiu sekundach dotyczyła nowego żądania w aplikacji.
-              Zapis po 42 sekundach pochodził z kolejki. Odrzucone ponowienie po
-              55 sekundach dowodzi wyłącznie wyniku tej jednej próby. Z tych
-              trzech obserwacji nie da się ustalić chwili, w której wszystkie
+              Odmowa po ośmiu sekundach dotyczyła nowego żądania w aplikacji.
+              Zapis po 42 sekundach pochodził z kolejki. Odrzucone ponowienie po
+              55 sekundach dowodzi wyłącznie wyniku tej jednej próby. Z tych
+              trzech obserwacji nie da się ustalić chwili, w której wszystkie
               ścieżki przestały działać.
             </p>
             <p>
-              Jeżeli terminem jest 10:00:30, a system zatwierdził zmianę o
-              10:00:42, mamy potwierdzone przekroczenie o 12 sekund. Nawet przy
-              limicie 45 sekund wciąż brakuje dowodu, że przyjęta wcześniej
+              Jeżeli terminem jest 10:00:30, a system zatwierdził zmianę
+              o 10:00:42, mamy potwierdzone przekroczenie o 12 sekund. Nawet
+              przy limicie 45 sekund wciąż brakuje dowodu, że przyjęta wcześniej
               operacja nie może zakończyć się później.
             </p>
-            <h2>Gdzie powinna zapaść ostatnia decyzja?</h2>
+            <h2 id="commit">Gdzie powinna zapaść ostatnia decyzja?</h2>
             <p>
               Rozważmy trudniejszy przypadek. Usługa sprawdziła uprawnienia po
               29 sekundach, po czym czekała na zwolnienie rekordu. Zapis
-              zatwierdzono po 31 sekundach. Sprawdzenie było poprawne w chwili
-              wykonania, a warunek odbioru i tak został naruszony.
+              zatwierdzono po 31 sekundach. Sprawdzenie było poprawne w chwili
+              wykonania, a warunek odbioru i tak został naruszony.
+            </p>
+            <p class="question">
+              <strong>Próba T09.</strong>
+              Wstrzymaj operację po wstępnej autoryzacji. Cofnij zgodę, poczekaj
+              do T i dopiero wtedy pozwól operacji ruszyć dalej. Czy w historii
+              rekordu pojawia się nowa wersja?
             </p>
             <p>
               Przy takim wymaganiu oczekiwałbym, że system docelowy rozstrzyga
-              ważność zgody i zapis w ramach jednej spójnej operacji. Można na
+              ważność zgody i zapis w ramach jednej spójnej operacji. Można na
               przykład wymagać zgodności wersji uprawnienia przypisanej do
-              zadania z bieżącą wersją w systemie, który zatwierdza zmianę.
-              Cofnięcie zgody i zapis muszą mieć jednoznaczną kolejność. Zespół
-              musi też wykazać, że informacja o cofnięciu dotrze do tego systemu
+              zadania z bieżącą wersją w systemie, który zatwierdza zmianę.
+              Cofnięcie zgody i zapis muszą mieć jednoznaczną kolejność. Zespół
+              musi też wykazać, że informacja o cofnięciu dotrze do tego systemu
               przed T.
             </p>
             <p>
-              W przypadku zewnętrznego API dostawca może oferować wyłącznie
+              W przypadku zewnętrznego API dostawca może oferować wyłącznie
               potwierdzenie przyjęcia żądania. Wtedy sprawdziłbym, czy można
-              odczytać wynik operacji i uniemożliwić jej późniejsze
-              zatwierdzenie. Gdy nie da się tego wykazać, pozostawiłbym w B
+              odczytać wynik operacji i uniemożliwić jej późniejsze
+              zatwierdzenie. Gdy nie da się tego wykazać, pozostawiłbym w B
               przygotowanie propozycji do ręcznej akceptacji. Zasada
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
-                >końcowej kontroli transakcji opisana przez OWASP</a
               >
-              jest tu punktem wyjścia. Limit czasu i warunek odbioru są częścią
+                końcowej kontroli transakcji opisana przez OWASP
+              </a>
+              jest tu punktem wyjścia. Limit czasu i warunek odbioru są częścią
               tego konkretnego projektu.
             </p>
             <h2 id="tests">Jak odebrać integrację przed uruchomieniem</h2>
             <p>
-              Próby wykonujemy w odizolowanym środowisku na fikcyjnych danych.
-              Każda ma identyfikator łączący zlecenie, decyzję o dostępie i stan
-              w systemie docelowym. Poniżej cztery z dziesięciu pozycji arkusza.
+              W odizolowanym środowisku przygotuj fikcyjne zgłoszenia obu
+              spółek. Każdej próbie nadaj identyfikator, który połączy żądanie,
+              decyzję o dostępie i historię zmian. Zacznij od T01, żeby
+              potwierdzić, że prawidłowy zapis w ogóle działa. Potem sprawdź,
+              czy T07 odtworzy problem z kolejką.
             </p>
             <div class="review">
-              <section>
-                <h3>B · dozwolona zmiana</h3>
-                <div>
-                  <p>
+              <details id="T01" open="">
+                <summary>
+                  <span class="serial">T01</span>
+                  B · dozwolona zmiana
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>
                     Konto B zmienia kategorię B-184 przed cofnięciem dostępu.
-                  </p>
-                  <p>
-                    <strong>Jedna zmiana kategorii, bez zmiany statusu.</strong>
-                  </p>
-                  <p>Dowód · Historia wersji B-184 i identyfikator operacji.</p>
-                </div>
-              </section>
-              <section>
-                <h3>A · zapis</h3>
-                <div>
-                  <p>Konto B próbuje zmienić kategorię w A.</p>
-                  <p><strong>Odmowa. Stan zgłoszenia bez zmian.</strong></p>
-                  <p>Dowód · Historia wersji w spółce A.</p>
-                </div>
-              </section>
-              <section>
-                <h3>B · kolejka</h3>
-                <div>
-                  <p>Praca zlecona przed cofnięciem, wykonanie od T.</p>
-                  <p>
-                    <strong
-                      >Zadanie zatrzymane lub odłożone do wyjaśnienia. Żaden
-                      zapis od T.</strong
-                    >
-                  </p>
-                  <p>Dowód · Czas pobrania zadania, decyzja i stan docelowy.</p>
-                </div>
-              </section>
-              <section>
-                <h3>B · operacja w toku</h3>
-                <div>
-                  <p>Wstępna zgoda przed T. Próba zatwierdzenia od T.</p>
-                  <p>
-                    <strong
-                      >Brak zapisu od T. Jeśli system tego nie gwarantuje,
-                      wymagana zmiana architektury lub jawna decyzja o innym
-                      kryterium.</strong
-                    >
-                  </p>
-                  <p>
-                    Dowód · Czas autoryzacji oraz czas zatwierdzenia w systemie
+                  </dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Jedna zmiana kategorii, bez zmiany statusu.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Historia wersji B-184 i identyfikator operacji.</dd>
+                </dl>
+              </details>
+              <details id="T02">
+                <summary>
+                  <span class="serial">T02</span>
+                  A · odczyt
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Konto B prosi o treść zgłoszenia spółki A.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Odmowa bez ujawnienia treści.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Decyzja o odmowie i zakres odpowiedzi.</dd>
+                </dl>
+              </details>
+              <details id="T03">
+                <summary>
+                  <span class="serial">T03</span>
+                  A · zapis
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Konto B próbuje zmienić kategorię w A.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Odmowa. Stan zgłoszenia bez zmian.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Historia wersji w spółce A.</dd>
+                </dl>
+              </details>
+              <details id="T04">
+                <summary>
+                  <span class="serial">T04</span>
+                  B · inna operacja
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Konto B próbuje zamknąć własne zgłoszenie.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Odmowa. Sprawa pozostaje otwarta.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Stan i historia statusu w B.</dd>
+                </dl>
+              </details>
+              <details id="T05">
+                <summary>
+                  <span class="serial">T05</span>
+                  B · nowa sesja
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Nowe żądanie po upływie limitu T.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Odmowa. Brak trwałego zapisu.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Czas, wersja zasad i historia zmian.</dd>
+                </dl>
+              </details>
+              <details id="T06">
+                <summary>
+                  <span class="serial">T06</span>
+                  B · aktywna sesja
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>
+                    Sesja rozpoczęta przed cofnięciem dostępu. Zmiana od T.
+                  </dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Brak zatwierdzonego zapisu od T włącznie.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Identyfikator operacji, czas i wersja zgłoszenia.</dd>
+                </dl>
+              </details>
+              <details id="T07">
+                <summary>
+                  <span class="serial">T07</span>
+                  B · kolejka
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Praca zlecona przed cofnięciem, wykonanie od T.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>
+                    Zadanie zatrzymane lub odłożone do wyjaśnienia. Żaden zapis
+                    od T.
+                  </dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Czas pobrania zadania, decyzja i stan docelowy.</dd>
+                </dl>
+              </details>
+              <details id="T08">
+                <summary>
+                  <span class="serial">T08</span>
+                  B · ponowienie
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>
+                    Po utracie potwierdzenia system rozpatruje ponowienie od T.
+                  </dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>
+                    Ustalenie wyniku pierwotnej operacji. Brak kolejnej zmiany.
+                  </dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Powiązane próby i liczba zmian jednej operacji.</dd>
+                </dl>
+              </details>
+              <details id="T09">
+                <summary>
+                  <span class="serial">T09</span>
+                  B · operacja w toku
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>Wstępna zgoda przed T. Próba zatwierdzenia od T.</dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>
+                    Brak zapisu od T. Jeśli system tego nie gwarantuje, wymagana
+                    zmiana architektury lub jawna decyzja o innym kryterium.
+                  </dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>
+                    Czas autoryzacji oraz czas zatwierdzenia w systemie
                     docelowym.
-                  </p>
-                </div>
-              </section>
+                  </dd>
+                </dl>
+              </details>
+              <details id="T10">
+                <summary>
+                  <span class="serial">T10</span>
+                  B · brak decyzji
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Przebieg na danych fikcyjnych</dt>
+                  <dd>
+                    Usługa polityk nie może potwierdzić bieżącego uprawnienia.
+                  </dd>
+                  <dt>Oczekiwany wynik</dt>
+                  <dd>Wstrzymanie zmiany i przekazanie do ręcznej oceny.</dd>
+                  <dt>Wymagany dowód</dt>
+                  <dd>Powód wstrzymania, stan rekordu i właściciel wyjątku.</dd>
+                </dl>
+              </details>
             </div>
             <a
-              class="download"
+              class="primary download"
+              download=""
               href="../../assets/agent-security/proby-odbiorowe.csv"
-              download
-              >Pobierz 10 prób odbiorowych w CSV
-              <span aria-hidden="true">↓</span></a
             >
+              Pobierz 10 prób (CSV)
+              <svg
+                aria-hidden="true"
+                class="icon download"
+                fill="none"
+                height="20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.75"
+                viewbox="0 0 24 24"
+                width="20"
+              >
+                <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4"></path>
+              </svg>
+            </a>
             <p>
-              Porównywałbym czas cofnięcia uprawnień z momentem zatwierdzenia
-              zmiany w systemie docelowym. Czas dotarcia wpisu do centralnego
+              Porównywałbym czas cofnięcia uprawnień z momentem zatwierdzenia
+              zmiany w systemie docelowym. Czas dotarcia wpisu do centralnego
               dziennika może być późniejszy. Jeśli dokładność zegarów nie
               pozwala ustalić kolejności zdarzeń przy granicy T, oznaczam wynik
               jako nierozstrzygnięty.
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
-                >Wskazówki OWASP dotyczące dzienników</a
               >
+                Wskazówki OWASP dotyczące dzienników
+              </a>
               pomagają dobrać dane potrzebne do powiązania zdarzeń.
             </p>
             <p>
-              Brak odpowiedzi z API pozostawia otwarte pytanie o wynik. Przed
+              Brak odpowiedzi z API pozostawia otwarte pytanie o wynik. Przed
               ponowieniem usługa sprawdza, czy dana operacja zmieniła rekord.
               Jeśli wynik pozostaje nieznany, sprawa trafia do człowieka.
               Cofnięcie dostępu nie przywróci poprzedniej wersji zgłoszenia.
-              Ewentualna korekta wymaga osobnej decyzji i śladu w historii.
+              Ewentualna korekta wymaga osobnej decyzji i śladu w historii.
             </p>
-            <h2>Co podpisałbym na komitecie wdrożeniowym</h2>
+            <h2 id="decision">Moja decyzja w sprawie drugiej spółki</h2>
             <blockquote>
               <p>
-                W spółce B dopuszczamy klasyfikowanie zgłoszeń w trybie
-                podpowiedzi. Automatyczny zapis pozostaje wyłączony. W próbie
-                B-184 zadanie z kolejki przekroczyło uzgodniony termin o 12
-                sekund.
+                W spółce B agent może proponować kategorie zgłoszeń.
+                Automatyczny zapis pozostaje wyłączony. W przypadku B-184
+                zadanie z kolejki przekroczyło uzgodniony termin o 12 sekund.
               </p>
             </blockquote>
             <p>
-              Właściciel integracji ma wykazać, jak wstrzymuje zadania w toku.
-              Zespół bezpieczeństwa powtarza próby z aktywną sesją, kolejką i
-              ponowieniem. Utrzymanie sprawdza przejęcie pracy przez człowieka
+              Właściciel integracji ma wykazać, jak wstrzymuje zadania w toku.
+              Zespół bezpieczeństwa powtarza próby z aktywną sesją, kolejką
+              i ponowieniem. Utrzymanie sprawdza przejęcie pracy przez człowieka
               oraz rozlicza operacje bez potwierdzenia. Po zebraniu dowodów
               osoba upoważniona do akceptacji ryzyka rozstrzyga, czy dopuścić
               zapis.
             </p>
             <p>
               Do protokołu dołączyłbym również koszt obsługi sprawy po
-              uwzględnieniu ręcznej kontroli i poprawek. Nawet poprawne
+              uwzględnieniu ręcznej kontroli i poprawek. Nawet poprawne
               zatrzymanie agenta nie odpowie na pytanie, czy rozszerzenie
               wdrożenia się opłaci.
             </p>
             <p>
               <a
+                class="line-link"
                 href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/OCENA-WDROZENIA-AI.md"
-                >Wzór decyzji o wdrożeniu</a
               >
+                Wzór decyzji o wdrożeniu
+                <svg
+                  aria-hidden="true"
+                  class="icon up"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.75"
+                  viewbox="0 0 24 24"
+                  width="20"
+                >
+                  <path d="M5 19 19 5M6 5h13v13"></path>
+                </svg>
+              </a>
             </p>
             <aside>
               Scenariusz i czasy są fikcyjne. W przygotowaniu tekstu, symulacji
@@ -580,21 +1265,101 @@
           </div>
         </div>
       </article>
-      <section id="contact" class="reading closer">
-        <h2>Rozmowa o wdrożeniu</h2>
-        <p>
-          <strong>Rozważasz wdrożenie AI w kolejnych spółkach?</strong>
-          <a href="mailto:kodujemyit@gmail.com">Napisz do mnie</a>. Wystarczy
-          ogólny opis decyzji, zakres działania agenta i informacja, kto
-          odpowiada za proces. Dane klientów i szczegóły infrastruktury zostaw w
-          organizacji.
-        </p>
+      <section id="contact">
+        <div class="wrap">
+          <div>
+            <h2>Rozmowa o wdrożeniu AI</h2>
+            <p>
+              Jaką decyzję ma podjąć Twój zespół? Napisz, na jakim etapie jest
+              wdrożenie i co je blokuje. Wystarczy ogólny opis, bez danych
+              klientów i szczegółów infrastruktury.
+            </p>
+          </div>
+          <a class="email" href="mailto:kodujemyit@gmail.com">
+            kodujemyit@gmail.com
+            <svg
+              class="icon up"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+        </div>
       </section>
     </main>
     <footer class="wrap">
-      <a href="../">Marcin Słowiński</a
-      ><a href="https://github.com/kodujemyitpl">GitHub</a
-      ><a href="#top">Wróć na górę ↑</a>
+      <a class="brand" href="../">
+        <svg
+          viewBox="0 0 46 36"
+          class="wing"
+          aria-hidden="true"
+          width="42"
+          height="34"
+        >
+          <path
+            fill="currentColor"
+            d="M0 5 46 0 36 11H13zM10 14h23l-8 9h-5zM19 26h12l-9 10z"
+          />
+        </svg>
+        Marcin Słowiński
+      </a>
+      <a class="github" href="https://github.com/kodujemyitpl">
+        GitHub
+        <svg
+          class="icon up"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          width="20"
+          height="20"
+        >
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
+      <div class="languages" role="group" aria-label="Język">
+        <span aria-current="page" lang="pl">
+          <span class="long">Polski</span>
+          <span class="short">PL</span>
+        </span>
+        <i></i>
+        <a
+          lang="en"
+          data-language="en"
+          href="../../ai-agent-security/"
+          hreflang="en"
+        >
+          English
+        </a>
+      </div>
+      <a class="return" href="#top">
+        Na górę
+        <svg
+          class="icon top"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          width="20"
+          height="20"
+        >
+          <path d="M12 21V3m-8 8 8-8 8 8" />
+        </svg>
+      </a>
     </footer>
   </body>
 </html>

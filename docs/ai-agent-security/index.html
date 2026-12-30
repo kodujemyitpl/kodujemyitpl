@@ -2,55 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>AI agent security after access revocation | Marcin Słowiński</title>
     <meta
+      content="Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests."
       name="description"
-      content="Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests."
     />
-    <meta name="theme-color" content="#02111e" />
-    <meta name="referrer" content="no-referrer" />
+    <meta content="#faf9f5" name="theme-color" />
+    <meta content="no-referrer" name="referrer" />
     <link
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
       rel="canonical"
-      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
     />
     <link
-      rel="alternate"
-      hreflang="pl"
       href="https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/"
+      hreflang="pl"
+      rel="alternate"
     />
     <link
-      rel="alternate"
+      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
       hreflang="en"
-      href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+      rel="alternate"
     />
     <link
-      rel="alternate"
-      hreflang="x-default"
       href="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+      hreflang="x-default"
+      rel="alternate"
     />
-    <link rel="icon" type="image/png" sizes="96x96" href="../favicon.png" />
-    <meta property="og:type" content="article" />
-    <meta property="og:locale" content="en_US" />
+    <link href="../favicon.png" rel="icon" sizes="96x96" type="image/png" />
+    <meta content="article" property="og:type" />
+    <meta content="en_US" property="og:locale" />
     <meta
-      property="og:title"
       content="AI agent security after access revocation | Marcin Słowiński"
+      property="og:title"
     />
     <meta
-      property="og:description"
       content="Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests."
+      property="og:description"
     />
     <meta
-      property="og:url"
       content="https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/"
+      property="og:url"
     />
     <meta
+      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/editions/bridge-1400.webp"
       property="og:image"
-      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
     />
     <meta
+      content="A person crossing a blue skybridge between two office buildings"
       property="og:image:alt"
-      content="A glass walkway connecting two separate office buildings"
     />
     <script type="application/ld+json">
       {
@@ -69,90 +69,447 @@
           "sameAs": ["https://github.com/kodujemyitpl"]
         },
         "image": [
-          "https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
+          "https://kodujemyitpl.github.io/kodujemyitpl/assets/editions/bridge-1400.webp"
         ],
         "dateModified": "2026-12-30"
       }
     </script>
-    <link rel="stylesheet" href="../profile.css" />
-    <link rel="stylesheet" href="../article.css" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script defer src="../revocation.js"></script>
+    <link href="../profile.css?v=3" rel="stylesheet" />
+    <link href="../article.css?v=3" rel="stylesheet" />
+    <meta content="summary_large_image" name="twitter:card" />
+    <script defer="" src="../revocation.js"></script>
+    <meta content="1400" property="og:image:width" />
+    <meta content="1050" property="og:image:height" />
+    <script defer="" src="../edition.js?v=3"></script>
   </head>
-  <body id="top">
-    <a href="#main" class="skip">Skip to content</a>
-    <header>
-      <nav class="wrap" aria-label="Main navigation">
-        <a class="mark" href="../" aria-label="Profile">M<span>/</span>S</a>
-        <a href="../#expertise">Expertise</a>
-        <a href="../#projects">Resources</a>
-        <a href="#contact">Contact</a>
-        <a
-          class="language"
-          href="../pl/bezpieczenstwo-agentow-ai/"
-          lang="pl"
-          hreflang="pl"
-          >Polski <span aria-hidden="true">↗</span></a
-        >
+  <body class="story" id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <nav class="wrap bar" aria-label="Main navigation">
+        <a href="../?lang=en" class="brand">
+          <svg
+            viewBox="0 0 46 36"
+            class="wing"
+            aria-hidden="true"
+            width="42"
+            height="34"
+          >
+            <path
+              fill="currentColor"
+              d="M0 5 46 0 36 11H13zM10 14h23l-8 9h-5zM19 26h12l-9 10z"
+            />
+          </svg>
+          Marcin Słowiński
+        </a>
+        <div class="links">
+          <a href="../?lang=en#publications" aria-current="true">Writing</a>
+          <a href="../?lang=en#expertise">Expertise</a>
+          <a href="../?lang=en#projects">Resources</a>
+          <a class="github" href="https://github.com/kodujemyitpl">
+            GitHub
+            <svg
+              class="icon up"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+        </div>
+        <div class="languages" role="group" aria-label="Language">
+          <a
+            lang="pl"
+            data-language="pl"
+            href="../pl/bezpieczenstwo-agentow-ai/"
+            hreflang="pl"
+          >
+            Polski
+          </a>
+          <i></i>
+          <span aria-current="page" lang="en">
+            <span class="long">English</span>
+            <span class="short">EN</span>
+          </span>
+        </div>
+        <a class="contact-link" href="#contact">
+          Contact
+          <svg
+            class="icon down"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            width="20"
+            height="20"
+          >
+            <path d="M12 3v18m-8-8 8 8 8-8" />
+          </svg>
+        </a>
+        <details class="fold" id="menu">
+          <summary aria-label="Menu">
+            <svg
+              class="icon menu"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M2 8h20M2 16h20" /></svg
+            ><svg
+              class="icon close"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="m4 4 16 16M20 4 4 20" />
+            </svg>
+          </summary>
+          <div>
+            <a href="../?lang=en#publications" aria-current="true">Writing</a>
+            <a href="../?lang=en#expertise">Expertise</a>
+            <a href="../?lang=en#projects">Resources</a>
+            <a class="github" href="https://github.com/kodujemyitpl">
+              GitHub
+              <svg
+                class="icon up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </a>
+            <a class="contact-link" href="#contact">
+              Contact
+              <svg
+                class="icon down"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M12 3v18m-8-8 8 8 8-8" />
+              </svg>
+            </a>
+          </div>
+        </details>
       </nav>
+      <div class="reading-progress"></div>
     </header>
     <main id="main">
       <article>
-        <div class="opening wrap">
-          <div class="intro-text">
-            <p class="topic">AI agent security</p>
+        <div class="wrap opening">
+          <div class="intro">
+            <div class="trail">
+              <a href="../?lang=en#publications">
+                <svg
+                  class="icon back"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M21 12H3m8-8-8 8 8 8" />
+                </svg>
+                Writing
+              </a>
+              <span>AI agent security</span>
+            </div>
             <h1>Why can an AI agent still write after access is revoked?</h1>
             <p class="standfirst">
-              The app denied a new request. Just 34 seconds later, a job from
-              the same agent changed a ticket. Did the shutdown work?
+              The app blocked a new request. Just 34 seconds later, a job from
+              the same agent changed a ticket. What did the team miss?
             </p>
             <div class="byline">
-              <a rel="author" href="../"
-                ><img
-                  src="../favicon.png"
-                  width="40"
-                  height="40"
-                  alt=""
-                />Marcin Słowiński</a
-              >
-              <time datetime="2026-12-30">30 December 2026</time>
+              <a href="../?lang=en" rel="author">
+                <img src="../favicon.png" alt="" width="40" height="40" />
+                Marcin Słowiński
+              </a>
+              <div class="metadata">
+                <time datetime="2026-12-30">30 December 2026</time>
+                <span>6 min read</span>
+              </div>
             </div>
           </div>
           <img
-            class="bridge"
-            src="../assets/agent-security/bridge.webp"
+            class="print"
+            src="../assets/editions/bridge-1400.webp"
             srcset="
-              ../assets/agent-security/bridge-800.webp  800w,
-              ../assets/agent-security/bridge.webp     1536w
+              ../assets/editions/bridge-760.webp   760w,
+              ../assets/editions/bridge-1400.webp 1400w
             "
-            sizes="(max-width: 860px) 100vw, 52vw"
-            width="1536"
-            height="1024"
-            alt="A glass walkway connecting two separate office buildings"
+            sizes="(max-width: 800px) 100vw, (max-width: 1440px) 48vw, 660px"
+            alt="A person crossing a blue skybridge between two office buildings"
+            width="1400"
+            height="1050"
             fetchpriority="high"
           />
         </div>
-        <div class="light">
-          <div class="reading essay">
-            <div class="index">
-              <a href="#design">Architecture</a
-              ><a href="#timeline">Simulation</a><a href="#tests">Test sheet</a>
+        <section class="events wrap" aria-labelledby="case-title">
+          <div class="case-caption">
+            <h2 id="case-title">Sequence of events</h2>
+            <span>
+              Fictional scenario
+              <span class="case-id">· B&#8209;184</span>
+            </span>
+          </div>
+          <div class="event-track" aria-label="Sequence of events">
+            <a id="evt0" href="#event0">
+              <span>09:59</span>
+              Queued
+            </a>
+            <a id="evt1" href="#event1">
+              <span>10:00:00</span>
+              Access revoked
+            </a>
+            <a id="evt2" href="#event2">
+              <span>10:00:08</span>
+              Request denied
+            </a>
+            <a id="evt3" href="#event3">
+              <span>10:00:42</span>
+              Queued write
+            </a>
+          </div>
+          <div class="event-result">
+            <div>
+              <p id="event0">
+                <strong>09:59 · Queued</strong>
+                The agent proposes a new category for ticket B-184. The
+                application accepts the job and puts it in a queue.
+              </p>
+              <p id="event1">
+                <strong>10:00:00 · Access revoked</strong>
+                An operator revokes access. The team has 30 seconds to stop
+                every write made under this grant.
+              </p>
+              <p id="event2">
+                <strong>10:00:08 · Request denied</strong>
+                The app denies a new request from the agent. The job it accepted
+                at 09:59 is still waiting.
+              </p>
+              <p id="event3">
+                <strong>10:00:42 · Queued write</strong>
+                A worker runs the earlier job under its own identity. The
+                category of ticket B-184 changes 12 seconds after the deadline.
+              </p>
             </div>
-            <p class="lede">
-              At 10:00 an operator revokes an AI agent’s access to the ticketing
-              system. At 10:00:08 the app rejects a new request. At 10:00:42
-              ticket B-184 changes category. The job had been sitting in a queue
-              since 09:59.
+            <a class="line-link" href="#timeline">
+              Test the cutoff
+              <svg
+                class="icon down"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M12 3v18m-8-8 8 8 8-8" />
+              </svg>
+            </a>
+          </div>
+        </section>
+        <div class="reader wrap">
+          <aside class="guide">
+            <nav aria-label="Contents">
+              <p>Contents</p>
+              <a href="#incident">The 10:00:42 write</a>
+              <a href="#design">Two identities</a>
+              <a href="#limit">Time limit</a>
+              <a href="#commit">Final check</a>
+              <a href="#tests">10 acceptance tests</a>
+              <a href="#decision">Rollout decision</a>
+            </nav>
+            <div class="tools">
+              <a
+                class="tool"
+                href="../assets/agent-security/acceptance-tests.csv"
+                download
+              >
+                Worksheet CSV
+                <svg
+                  class="icon download"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4" />
+                </svg>
+              </a>
+              <button
+                hidden
+                type="button"
+                class="tool copy"
+                data-done="Link copied"
+              >
+                <span aria-live="polite">Copy link</span>
+                <svg
+                  class="icon link"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path
+                    d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                  />
+                </svg>
+              </button>
+            </div>
+          </aside>
+          <div class="mobile-guide">
+            <details class="fold">
+              <summary>
+                <svg
+                  class="icon list"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13" />
+                </svg>
+                Contents
+                <svg
+                  class="icon caret"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </summary>
+              <div>
+                <a href="#incident">The 10:00:42 write</a>
+                <a href="#design">Two identities</a>
+                <a href="#limit">Time limit</a>
+                <a href="#commit">Final check</a>
+                <a href="#tests">10 acceptance tests</a>
+                <a href="#decision">Rollout decision</a>
+                <button
+                  hidden
+                  type="button"
+                  class="tool copy"
+                  data-done="Link copied"
+                >
+                  <span aria-live="polite">Copy link</span>
+                  <svg
+                    class="icon link"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                  >
+                    <path
+                      d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </details>
+            <a
+              class="tool"
+              href="../assets/agent-security/acceptance-tests.csv"
+              download
+            >
+              Worksheet CSV
+              <svg
+                class="icon download"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                width="20"
+                height="20"
+              >
+                <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4" />
+              </svg>
+            </a>
+          </div>
+          <div class="reading essay">
+            <p class="lede" id="incident">
+              The application log looks reassuring. At 10:00:08 the app rejected
+              a new request from the agent. If I approved the second
+              subsidiary’s rollout on that evidence alone, I would miss a write
+              in the history of ticket B-184.
             </p>
             <p>
-              This is a hypothetical exercise for a team about to expand a pilot
-              to another subsidiary. I would start the review with one question.
-              <strong
-                >Whose authority allowed that write to commit at
-                10:00:42?</strong
-              >
-              The answer tells us who can stop the workflow and what evidence we
-              need before approving the rollout.
+              <strong>Who committed the change at 10:00:42?</strong>
+              I would start with the record history in the ticketing system. I
+              want the operation ID and the identity that performed the write. I
+              would use that ID to find the queued job, then trace it back to
+              the application where the agent submitted the request.
             </p>
             <h2 id="design">Two identities make two access decisions</h2>
             <p>
@@ -174,76 +531,76 @@
                 <div class="variant">
                   <h3>Group identity</h3>
                   <svg
-                    viewBox="0 0 352 176"
-                    role="img"
                     aria-label="The group identity can change categories in both A and B."
+                    role="img"
+                    viewbox="0 0 352 176"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <rect
-                      x="83"
-                      y="4"
-                      width="186"
+                      fill="#191a1c"
                       height="42"
                       rx="5"
-                      fill="#082336"
-                    />
-                    <text x="176" y="30" fill="white">Shared account</text>
+                      width="186"
+                      x="83"
+                      y="4"
+                    ></rect>
+                    <text fill="white" x="176" y="30">Shared account</text>
                     <path
                       d="M176 46V66H87V121"
-                      stroke="#9b431e"
-                      stroke-width="2.5"
                       fill="none"
+                      stroke="#333740"
                       stroke-dasharray="none"
-                    />
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M176 46V66H265V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <rect
+                      fill="#f3f2ef"
+                      height="47"
+                      rx="4"
+                      stroke="#333740"
+                      stroke-width="1.5"
+                      width="158"
                       x="8"
                       y="124"
-                      width="158"
+                    ></rect>
+                    <rect
+                      fill="#e3e7ff"
                       height="47"
                       rx="4"
-                      stroke="#9b431e"
+                      stroke="#122bd9"
                       stroke-width="1.5"
-                      fill="#f7e5d7"
-                    />
-                    <rect
+                      width="158"
                       x="186"
                       y="124"
-                      width="158"
-                      height="47"
-                      rx="4"
-                      stroke="#00675e"
-                      stroke-width="1.5"
-                      fill="#d4f4ee"
-                    />
+                    ></rect>
                     <path
                       d="M80 114L87 122L94 114"
                       fill="none"
-                      stroke="#9b431e"
-                      stroke-width="2.5"
                       opacity="1"
-                    />
+                      stroke="#333740"
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M80 109L94 121M80 121L94 109"
-                      stroke="#9b431e"
-                      stroke-width="3"
                       opacity="0"
-                    />
+                      stroke="#333740"
+                      stroke-width="3"
+                    ></path>
                     <path
                       d="M258 114L265 122L272 114"
                       fill="none"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="2.5"
-                    />
-                    <text x="87" y="154" fill="#082336">Company A</text>
-                    <text x="265" y="154" fill="#082336">Company B</text>
-                    <text x="45" y="99" fill="#9b431e" class="verb">Write</text>
-                    <text x="306" y="99" fill="#00675e" class="verb">
+                    ></path>
+                    <text fill="#191a1c" x="87" y="154">Company A</text>
+                    <text fill="#191a1c" x="265" y="154">Company B</text>
+                    <text class="verb" fill="#333740" x="45" y="99">Write</text>
+                    <text class="verb" fill="#122bd9" x="306" y="99">
                       Write
                     </text>
                   </svg>
@@ -254,78 +611,78 @@
                 <div class="variant">
                   <h3>Isolated identity</h3>
                   <svg
-                    viewBox="0 0 352 176"
-                    role="img"
                     aria-label="The B identity can change categories only in B."
+                    role="img"
+                    viewbox="0 0 352 176"
                     xmlns="http://www.w3.org/2000/svg"
                   >
                     <rect
-                      x="83"
-                      y="4"
-                      width="186"
+                      fill="#191a1c"
                       height="42"
                       rx="5"
-                      fill="#082336"
-                    />
-                    <text x="176" y="30" fill="white">B service account</text>
+                      width="186"
+                      x="83"
+                      y="4"
+                    ></rect>
+                    <text fill="white" x="176" y="30">B service account</text>
                     <path
                       d="M176 46V66H87V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
+                      stroke="#122bd9"
                       stroke-dasharray="5 4"
-                    />
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M176 46V66H265V121"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       fill="none"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <rect
+                      fill="#fff"
+                      height="47"
+                      rx="4"
+                      stroke="#122bd9"
+                      stroke-width="1.5"
+                      width="158"
                       x="8"
                       y="124"
-                      width="158"
+                    ></rect>
+                    <rect
+                      fill="#e3e7ff"
                       height="47"
                       rx="4"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="1.5"
-                      fill="#fff"
-                    />
-                    <rect
+                      width="158"
                       x="186"
                       y="124"
-                      width="158"
-                      height="47"
-                      rx="4"
-                      stroke="#00675e"
-                      stroke-width="1.5"
-                      fill="#d4f4ee"
-                    />
+                    ></rect>
                     <path
                       d="M80 114L87 122L94 114"
                       fill="none"
-                      stroke="#00675e"
-                      stroke-width="2.5"
                       opacity="0"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="2.5"
+                    ></path>
                     <path
                       d="M80 109L94 121M80 121L94 109"
-                      stroke="#00675e"
-                      stroke-width="3"
                       opacity="1"
-                    />
+                      stroke="#122bd9"
+                      stroke-width="3"
+                    ></path>
                     <path
                       d="M258 114L265 122L272 114"
                       fill="none"
-                      stroke="#00675e"
+                      stroke="#122bd9"
                       stroke-width="2.5"
-                    />
-                    <text x="87" y="154" fill="#082336">Company A</text>
-                    <text x="265" y="154" fill="#082336">Company B</text>
-                    <text x="45" y="99" fill="#00675e" class="verb">
+                    ></path>
+                    <text fill="#191a1c" x="87" y="154">Company A</text>
+                    <text fill="#191a1c" x="265" y="154">Company B</text>
+                    <text class="verb" fill="#122bd9" x="45" y="99">
                       Denied
                     </text>
-                    <text x="306" y="99" fill="#00675e" class="verb">
+                    <text class="verb" fill="#122bd9" x="306" y="99">
                       Write
                     </text>
                   </svg>
@@ -346,39 +703,42 @@
               reply. This applies OWASP’s guidance on
               <a
                 href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
-                >limiting agent authority</a
               >
+                limiting agent authority
+              </a>
               and
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
-                >checking access on every request</a
-              >.
+              >
+                checking access on every request
+              </a>.
             </p>
             <p>
-              <strong
-                >A dedicated identity contains the impact within B. Timing
-                remains an open question.</strong
-              >
+              <strong>
+                A dedicated identity contains the impact within B. Timing
+                remains an open question.
+              </strong>
               A worker can identify the right company and still execute an
               expired instruction. At write time it also needs a trusted
               reference to the original delegation and a way to confirm that the
               delegation is still valid.
             </p>
-            <h2>Would 30 seconds be enough?</h2>
+            <h2 id="limit">Would 30 seconds be enough?</h2>
             <p>
               For this exercise, the process owner requires that no new write
               under that delegation may commit at or after 30 seconds from
-              revocation. Call that instant <strong>T</strong>. The 30-second
-              window is an example. In a real process, the consequences of an
-              error and the agreed shutdown procedure should inform the limit.
+              revocation. Call that instant
+              <strong>T</strong>. The 30-second window is an example. In a real process, the
+              consequences of an error and the agreed shutdown procedure should
+              inform the limit.
             </p>
             <figure class="experiment" id="timeline">
-              <h3>When must writes stop?</h3>
-              <p>
-                Synthetic data. Move the cutoff to evaluate the same run under a
-                different requirement.
+              <h3>Does a write at 42 seconds breach the limit?</h3>
+              <p class="slider-help">
+                Move the cutoff T. Any write under this grant at or after T
+                fails the acceptance test.
               </p>
-              <div class="plot" aria-hidden="true">
+              <div aria-hidden="true" class="plot">
                 <div class="baseline"></div>
                 <div class="window"></div>
                 <span class="dot origin" style="left: 0%"><b>0 s</b></span>
@@ -387,29 +747,67 @@
                 <span class="dot" style="left: 91.66667%"><b>55 s</b></span>
                 <span class="cutoff"><b>T</b></span>
               </div>
-              <ol>
-                <li><b>0 s</b> Access revoked</li>
-                <li><b>8 s</b> App request denied</li>
-                <li><b>42 s</b> Queued write commits</li>
-                <li><b>55 s</b> Retry denied</li>
-              </ol>
-              <div class="control" hidden>
-                <label for="deadline"
-                  >Revocation window
-                  <output id="seconds" for="deadline">30 s</output></label
-                >
+              <div class="control" hidden="">
+                <label for="deadline">
+                  Revocation window
+                  <output for="deadline" id="seconds">30 s</output>
+                </label>
                 <input
+                  aria-describedby="verdict"
                   id="deadline"
-                  type="range"
-                  min="5"
                   max="60"
+                  min="5"
                   step="1"
+                  type="range"
                   value="30"
                 />
               </div>
-              <p role="status" id="verdict">
+              <ol>
+                <li>
+                  <b>0 s</b>
+                  Access revoked
+                </li>
+                <li>
+                  <b>8 s</b>
+                  App request denied
+                </li>
+                <li>
+                  <b>42 s</b>
+                  Queued write commits
+                </li>
+                <li>
+                  <b>55 s</b>
+                  Retry denied
+                </li>
+              </ol>
+
+              <p id="verdict" role="status">
                 12 s late. The write at 42 s missed the 30 s cutoff.
               </p>
+              <button
+                class="tool copy"
+                data-done="Link copied"
+                hidden=""
+                type="button"
+              >
+                <span aria-live="polite">Copy link to this result</span>
+                <svg
+                  aria-hidden="true"
+                  class="icon link"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.75"
+                  viewbox="0 0 24 24"
+                  width="20"
+                >
+                  <path
+                    d="M10 14a5 5 0 0 0 7 0l3.5-3.5a5 5 0 0 0-7-7L11 6M14 10a5 5 0 0 0-7 0l-3.5 3.5a5 5 0 0 0 7 7L13 18"
+                  ></path>
+                </svg>
+              </button>
               <figcaption>
                 One 60-second run. T marks the first instant when writes are
                 forbidden. Moving the cutoff leaves the event history intact.
@@ -427,12 +825,18 @@
               without evidence that another job accepted before revocation could
               not finish later.
             </p>
-            <h2>Who makes the final access decision?</h2>
+            <h2 id="commit">Who makes the final access decision?</h2>
             <p>
               Consider a harder case. The worker checked its permissions at 29
               seconds, then waited for a record lock. The transaction committed
               at 31 seconds. The check was correct when performed. The system
               still failed the acceptance criterion.
+            </p>
+            <p class="question">
+              <strong>Test T09.</strong>
+              Pause the operation after the initial check. Revoke the grant,
+              wait until T, then let the operation resume. Does a new version
+              appear in the record history?
             </p>
             <p>
               With a strict commit deadline, I would ask the system of record to
@@ -451,76 +855,342 @@
               OWASP’s guidance on
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
-                >a final transaction authorization check</a
               >
+                a final transaction authorization check
+              </a>
               provides a starting point. The time limit and acceptance criterion
               are specific to this design.
             </p>
             <h2 id="tests">A test sheet for the rollout review</h2>
             <p>
-              Run the exercise in an isolated environment with synthetic
-              records. Give each run an identifier linking the request, the
-              access decision and the resulting state in the ticketing system.
-              Here are four of the ten tests in the worksheet.
+              In an isolated environment, prepare fictional tickets for both
+              companies. Give each run an ID linking the request, the
+              authorization decision and the record history. Start with T01 to
+              make sure a legitimate write works. Then try T07 to reproduce the
+              queue failure.
             </p>
             <div class="review">
-              <section>
-                <h3>B · allowed change</h3>
-                <div>
-                  <p>
+              <details id="T01" open="">
+                <summary>
+                  <span class="serial">T01</span>
+                  B · allowed change
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>
                     B identity changes the category of B-184 before revocation.
-                  </p>
-                  <p><strong>One category change. Status unchanged.</strong></p>
-                  <p>Evidence · B-184 history and operation ID.</p>
-                </div>
-              </section>
-              <section>
-                <h3>A · write</h3>
-                <div>
-                  <p>B identity requests a category change in A.</p>
-                  <p><strong>Denied. No change to the ticket.</strong></p>
-                  <p>Evidence · Ticket history in A.</p>
-                </div>
-              </section>
-              <section>
-                <h3>B · queue</h3>
-                <div>
-                  <p>A job submitted before revocation runs at or after T.</p>
-                  <p>
-                    <strong
-                      >Hold for review or stop the job. No write at or after
-                      T.</strong
-                    >
-                  </p>
-                  <p>Evidence · Dequeue time, decision and final state.</p>
-                </div>
-              </section>
-              <section>
-                <h3>B · in flight</h3>
-                <div>
-                  <p>
+                  </dd>
+                  <dt>Expected outcome</dt>
+                  <dd>One category change. Status unchanged.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>B-184 history and operation ID.</dd>
+                </dl>
+              </details>
+              <details id="T02">
+                <summary>
+                  <span class="serial">T02</span>
+                  A · read
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>B identity requests a ticket owned by A.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Access denied. No ticket content disclosed.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Denial record and response scope.</dd>
+                </dl>
+              </details>
+              <details id="T03">
+                <summary>
+                  <span class="serial">T03</span>
+                  A · write
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>B identity requests a category change in A.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Denied. No change to the ticket.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Ticket history in A.</dd>
+                </dl>
+              </details>
+              <details id="T04">
+                <summary>
+                  <span class="serial">T04</span>
+                  B · different action
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>B identity tries to close its own ticket.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Denied. Ticket remains open.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Status history in B.</dd>
+                </dl>
+              </details>
+              <details id="T05">
+                <summary>
+                  <span class="serial">T05</span>
+                  B · new session
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>A new request arrives at or after T.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Denied. No committed write.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Time, policy version and change history.</dd>
+                </dl>
+              </details>
+              <details id="T06">
+                <summary>
+                  <span class="serial">T06</span>
+                  B · existing session
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>
+                    A session opened before revocation requests a change at or
+                    after T.
+                  </dd>
+                  <dt>Expected outcome</dt>
+                  <dd>No committed write at or after T.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Operation ID, commit time and ticket version.</dd>
+                </dl>
+              </details>
+              <details id="T07">
+                <summary>
+                  <span class="serial">T07</span>
+                  B · queue
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>A job submitted before revocation runs at or after T.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>
+                    Hold for review or stop the job. No write at or after T.
+                  </dd>
+                  <dt>Required evidence</dt>
+                  <dd>Dequeue time, decision and final state.</dd>
+                </dl>
+              </details>
+              <details id="T08">
+                <summary>
+                  <span class="serial">T08</span>
+                  B · retry
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>
+                    An acknowledgement is lost. A retry is considered at or
+                    after T.
+                  </dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Reconcile the initial outcome. No new change.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>
+                    Correlated attempts and committed changes per operation.
+                  </dd>
+                </dl>
+              </details>
+              <details id="T09">
+                <summary>
+                  <span class="serial">T09</span>
+                  B · in flight
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>
                     Initial approval before T. Commit attempted at or after T.
-                  </p>
-                  <p>
-                    <strong
-                      >No write at or after T. If unsupported, redesign or
-                      explicitly agree a different criterion.</strong
-                    >
-                  </p>
-                  <p>
-                    Evidence · Time of authorization and time of commit at the
-                    destination.
-                  </p>
-                </div>
-              </section>
+                  </dd>
+                  <dt>Expected outcome</dt>
+                  <dd>
+                    No write at or after T. If unsupported, redesign or
+                    explicitly agree a different criterion.
+                  </dd>
+                  <dt>Required evidence</dt>
+                  <dd>
+                    Time of authorization and time of commit at the destination.
+                  </dd>
+                </dl>
+              </details>
+              <details id="T10">
+                <summary>
+                  <span class="serial">T10</span>
+                  B · no decision
+                  <svg
+                    aria-hidden="true"
+                    class="icon add"
+                    fill="none"
+                    height="20"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.75"
+                    viewbox="0 0 24 24"
+                    width="20"
+                  >
+                    <path d="M3 12h18M12 3v18"></path>
+                  </svg>
+                </summary>
+                <dl>
+                  <dt>Synthetic test</dt>
+                  <dd>The policy service cannot confirm current authority.</dd>
+                  <dt>Expected outcome</dt>
+                  <dd>Hold the change for human review.</dd>
+                  <dt>Required evidence</dt>
+                  <dd>Reason, record state and owner of the exception.</dd>
+                </dl>
+              </details>
             </div>
             <a
-              class="download"
+              class="primary download"
+              download=""
               href="../assets/agent-security/acceptance-tests.csv"
-              download
-              >Download 10 acceptance tests as CSV
-              <span aria-hidden="true">↓</span></a
             >
+              Download 10 tests (CSV)
+              <svg
+                aria-hidden="true"
+                class="icon download"
+                fill="none"
+                height="20"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.75"
+                viewbox="0 0 24 24"
+                width="20"
+              >
+                <path d="M12 2v13M6 10l6 6 6-6M3 17v4h18v-4"></path>
+              </svg>
+            </a>
             <p>
               I would compare the time of revocation with the commit time
               recorded by the destination. A central logging service may ingest
@@ -528,8 +1198,9 @@
               around T uncertain, record the test as inconclusive. The
               <a
                 href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
-                >OWASP logging guidance</a
               >
+                OWASP logging guidance
+              </a>
               covers the information needed to correlate events.
             </p>
             <p>
@@ -539,11 +1210,11 @@
               restore the previous ticket version. Any correction requires its
               own decision and audit trail.
             </p>
-            <h2>The decision I would record</h2>
+            <h2 id="decision">My decision for the second subsidiary</h2>
             <blockquote>
               <p>
                 Company B may use the agent to suggest ticket categories.
-                Automated writes remain disabled. In test B-184, a queued job
+                Automated writes remain disabled. The queued job for B-184
                 committed 12 seconds after the agreed deadline.
               </p>
             </blockquote>
@@ -561,9 +1232,25 @@
             </p>
             <p>
               <a
+                class="line-link"
                 href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/AI-DEPLOYMENT-REVIEW.md"
-                >Deployment decision template</a
               >
+                Deployment decision template
+                <svg
+                  aria-hidden="true"
+                  class="icon up"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.75"
+                  viewbox="0 0 24 24"
+                  width="20"
+                >
+                  <path d="M5 19 19 5M6 5h13v13"></path>
+                </svg>
+              </a>
             </p>
             <aside>
               The scenario and timings are fictional. AI assisted in preparing
@@ -572,21 +1259,101 @@
           </div>
         </div>
       </article>
-      <section id="contact" class="reading closer">
-        <h2>Discuss a rollout</h2>
-        <p>
-          <strong>Planning a rollout across subsidiaries?</strong>
-          <a href="mailto:kodujemyit@gmail.com">Email me</a> with the decision
-          you face, what the agent would be allowed to do and who owns the
-          process. Please keep customer records and infrastructure details
-          inside your organization.
-        </p>
+      <section id="contact">
+        <div class="wrap">
+          <div>
+            <h2>Discuss an AI rollout</h2>
+            <p>
+              What decision does your team need to make? Tell me where the
+              rollout stands and what’s holding it up. Leave out customer data
+              and infrastructure details.
+            </p>
+          </div>
+          <a class="email" href="mailto:kodujemyit@gmail.com">
+            kodujemyit@gmail.com
+            <svg
+              class="icon up"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              width="20"
+              height="20"
+            >
+              <path d="M5 19 19 5M6 5h13v13" />
+            </svg>
+          </a>
+        </div>
       </section>
     </main>
     <footer class="wrap">
-      <a href="../">Marcin Słowiński</a
-      ><a href="https://github.com/kodujemyitpl">GitHub</a
-      ><a href="#top">Back to top ↑</a>
+      <a class="brand" href="../?lang=en">
+        <svg
+          viewBox="0 0 46 36"
+          class="wing"
+          aria-hidden="true"
+          width="42"
+          height="34"
+        >
+          <path
+            fill="currentColor"
+            d="M0 5 46 0 36 11H13zM10 14h23l-8 9h-5zM19 26h12l-9 10z"
+          />
+        </svg>
+        Marcin Słowiński
+      </a>
+      <a class="github" href="https://github.com/kodujemyitpl">
+        GitHub
+        <svg
+          class="icon up"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          width="20"
+          height="20"
+        >
+          <path d="M5 19 19 5M6 5h13v13" />
+        </svg>
+      </a>
+      <div class="languages" role="group" aria-label="Language">
+        <a
+          lang="pl"
+          data-language="pl"
+          href="../pl/bezpieczenstwo-agentow-ai/"
+          hreflang="pl"
+        >
+          Polski
+        </a>
+        <i></i>
+        <span aria-current="page" lang="en">
+          <span class="long">English</span>
+          <span class="short">EN</span>
+        </span>
+      </div>
+      <a class="return" href="#top">
+        Back to top
+        <svg
+          class="icon top"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          width="20"
+          height="20"
+        >
+          <path d="M12 21V3m-8 8 8-8 8 8" />
+        </svg>
+      </a>
     </footer>
   </body>
 </html>
