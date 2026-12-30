@@ -2,20 +2,10 @@
   width: min(840px, 88%);
   margin-inline: auto;
 }
-.opening {
-  padding-block: clamp(42px, 6vw, 82px);
-}
 .topic {
   color: var(--bright);
   font-size: 1.15rem;
   font-weight: 550;
-}
-.opening h1 {
-  font-size: clamp(2.15rem, 5.4vw, 4.65rem);
-  line-height: 1.045;
-  letter-spacing: -0.042em;
-  text-wrap: balance;
-  margin: 20px 0 38px;
 }
 .byline,
 .byline a {
@@ -52,9 +42,12 @@ time {
   margin-top: 1.15em;
 }
 .essay > aside {
+  border-top: 1px solid #b8c7ce;
+  padding-top: 1em;
+  margin-top: 2rem;
   font-size: 0.965rem;
   color: #355363;
-  margin-bottom: 1.7rem;
+  margin-bottom: 0;
 }
 .essay h2,
 .closer h2 {
@@ -108,9 +101,6 @@ footer a:first-child {
   margin-right: auto;
 }
 @media (max-width: 650px) {
-  .opening h1 {
-    text-wrap: pretty;
-  }
   .review section {
     grid-template-columns: 1fr;
     gap: 13px;
@@ -151,5 +141,336 @@ footer a:first-child {
   h2,
   h3 {
     break-after: avoid;
+  }
+}
+.opening {
+  padding: clamp(32px, 4vw, 64px) 0 clamp(56px, 6vw, 100px);
+  display: grid;
+  grid-template-columns: 46% minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.opening h1 {
+  font-size: clamp(2.4rem, 4.5vw, 4.3rem);
+  line-height: 1.035;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  margin: 20px 0 25px;
+}
+.standfirst {
+  font-size: clamp(17px, 1.4vw, 21px);
+  color: #d3e2e8;
+  margin-bottom: 2rem;
+  max-width: 46ch;
+}
+.bridge {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  height: 100%;
+  min-height: 430px;
+  max-height: 620px;
+}
+.index {
+  display: flex;
+  gap: 10px clamp(16px, 3vw, 34px);
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #bdcdd0;
+  margin: -10px 0 38px;
+  font-size: 1rem;
+}
+.essay .lede {
+  font-size: clamp(1.34rem, 2.2vw, 1.84rem);
+  line-height: 1.42;
+  letter-spacing: -0.022em;
+  margin-bottom: 1em;
+  text-wrap: pretty;
+}
+figure {
+  margin: 2.2em 0;
+  break-inside: avoid;
+}
+.scopes > div {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #c4d5da;
+  border: 1px solid #c4d5da;
+}
+.variant {
+  padding: clamp(1rem, 1.7vw, 1.65rem);
+  background: white;
+}
+.variant h3,
+.experiment h3 {
+  max-width: 100%;
+  font-size: clamp(1.36rem, 2vw, 1.64rem);
+}
+.variant svg {
+  display: block;
+  width: 100%;
+  margin: 1.25rem 0 1rem;
+  text-anchor: middle;
+  font-size: 16px;
+  font-weight: 550;
+}
+.variant .verb {
+  font-size: 14px;
+}
+.variant p,
+.experiment p {
+  font-size: 1.04rem;
+  line-height: 1.48;
+}
+figcaption {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-top: 0.85rem;
+  color: #435a67;
+}
+.experiment {
+  --cutoff: 50%;
+  color: white;
+  background: #082336;
+  padding: clamp(20px, 4vw, 48px);
+}
+.experiment h3 {
+  margin-bottom: 0.75rem;
+}
+.experiment h3 + p,
+.experiment figcaption {
+  color: #cedce1;
+}
+.plot {
+  position: relative;
+  margin: 50px 18px 34px;
+  height: 84px;
+}
+.plot > * {
+  position: absolute;
+}
+.baseline {
+  height: 2px;
+  top: 50%;
+  width: 100%;
+  background: #738e98;
+}
+.window {
+  background: rgb(108 234 218 / 8%);
+  height: 100%;
+  width: var(--cutoff);
+  top: 0;
+  left: 0;
+}
+.dot {
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -42%);
+  background: var(--bright);
+  border: 2px solid #082336;
+  border-radius: 50%;
+  z-index: 1;
+}
+.dot.origin {
+  background: white;
+}
+.dot.changed {
+  background: #ffab69;
+  border-radius: 0;
+}
+.dot b,
+.cutoff b {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 0.96rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+}
+.dot.origin b {
+  bottom: auto;
+  top: 18px;
+}
+.changed b {
+  color: #ffb982;
+}
+.cutoff {
+  left: var(--cutoff);
+  top: -5%;
+  bottom: -5%;
+  width: 0;
+  border-left: 2px dashed white;
+}
+.cutoff b {
+  bottom: 100%;
+  font-size: 1.1rem;
+}
+.experiment ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  font-size: 1rem;
+}
+.experiment li b {
+  color: var(--bright);
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  width: 46px;
+}
+.experiment li:first-child b {
+  color: white;
+}
+.experiment li:nth-child(3) b {
+  color: #ffb982;
+}
+.control {
+  border-top: 1px solid #46616f;
+  padding-top: 1.1em;
+  margin-top: 1.2em;
+}
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.08rem;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.control output {
+  color: var(--bright);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.control input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--bright);
+}
+.control input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+#verdict {
+  color: #ffcb9c;
+  font-weight: 600;
+  min-height: 3em;
+  margin-top: 0.7rem;
+}
+.experiment[data-breach="false"] #verdict {
+  color: #ebf9fc;
+}
+.essay a.download {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 4px;
+  font-size: 1.05rem;
+  text-decoration: none;
+  margin-bottom: 1.6em;
+}
+.essay a.download:hover {
+  background: #082336;
+  color: #fff;
+}
+.download span {
+  margin-inline-start: 0.5rem;
+}
+.review p + p {
+  margin-top: 0.3rem;
+}
+@media (max-width: 860px) {
+  .opening {
+    display: block;
+    padding: 38px 0 0;
+    width: 100%;
+  }
+  .intro-text {
+    width: 88%;
+    margin: auto;
+  }
+  .opening h1 {
+    font-size: clamp(2.22rem, 7.3vw, 3.8rem);
+    text-wrap: pretty;
+  }
+  .bridge {
+    min-height: 0;
+    aspect-ratio: 1.9;
+    width: 100%;
+    height: auto;
+    margin: 34px 0 0;
+  }
+  .byline {
+    flex-flow: row wrap;
+  }
+}
+@media (max-width: 700px) {
+  .scopes > div,
+  .experiment ol {
+    grid-template-columns: 1fr;
+  }
+  .variant svg {
+    max-width: 369px;
+    margin-inline: auto;
+  }
+  .experiment ol {
+    font-size: 0.955rem;
+  }
+  .control label {
+    font-size: 1rem;
+  }
+  .plot {
+    margin-inline: 9px;
+  }
+  .dot b {
+    font-size: 0.84rem;
+  }
+  .review section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .experiment {
+    margin-inline: -3vw;
+  }
+}
+@media print {
+  .opening {
+    display: block;
+    padding: 0 0 1em;
+  }
+  .opening h1 {
+    font-size: 26pt;
+  }
+  .topic,
+  .standfirst,
+  .experiment,
+  .experiment h3 + p,
+  .experiment figcaption,
+  .experiment #verdict,
+  .experiment li b,
+  .essay a.download {
+    color: #111;
+    background: white;
+  }
+  .control,
+  .bridge,
+  .index,
+  .plot {
+    display: none;
+  }
+  .review p,
+  .experiment p {
+    font-size: 11pt;
+  }
+  .experiment {
+    padding: 0;
   }
 }

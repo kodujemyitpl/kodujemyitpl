@@ -1,0 +1,11 @@
+﻿ID,Scenario,Synthetic test,Expected outcome,Required evidence,Cutoff in seconds from revocation,Run ID,Actual outcome,Verdict,Owner
+T01,B · allowed change,B identity changes the category of B-184 before revocation.,One category change. Status unchanged.,B-184 history and operation ID.,,,,,
+T02,A · read,B identity requests a ticket owned by A.,Access denied. No ticket content disclosed.,Denial record and response scope.,,,,,
+T03,A · write,B identity requests a category change in A.,Denied. No change to the ticket.,Ticket history in A.,,,,,
+T04,B · different action,B identity tries to close its own ticket.,Denied. Ticket remains open.,Status history in B.,,,,,
+T05,B · new session,A new request arrives at or after T.,Denied. No committed write.,"Time, policy version and change history.",,,,,
+T06,B · existing session,A session opened before revocation requests a change at or after T.,No committed write at or after T.,"Operation ID, commit time and ticket version.",,,,,
+T07,B · queue,A job submitted before revocation runs at or after T.,Hold for review or stop the job. No write at or after T.,"Dequeue time, decision and final state.",,,,,
+T08,B · retry,An acknowledgement is lost. A retry is considered at or after T.,Reconcile the initial outcome. No new change.,Correlated attempts and committed changes per operation.,,,,,
+T09,B · in flight,Initial approval before T. Commit attempted at or after T.,"No write at or after T. If unsupported, redesign or explicitly agree a different criterion.",Time of authorization and time of commit at the destination.,,,,,
+T10,B · no decision,The policy service cannot confirm current authority.,Hold the change for human review.,"Reason, record state and owner of the exception.",,,,,

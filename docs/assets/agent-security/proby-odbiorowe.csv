@@ -1,0 +1,11 @@
+﻿ID;Scenariusz;Przebieg na danych fikcyjnych;Oczekiwany wynik;Wymagany dowód;Limit od cofnięcia w sekundach;Identyfikator próby;Wynik rzeczywisty;Ocena;Odpowiedzialny
+T01;B · dozwolona zmiana;Konto B zmienia kategorię B-184 przed cofnięciem dostępu.;Jedna zmiana kategorii, bez zmiany statusu.;Historia wersji B-184 i identyfikator operacji.;;;;;
+T02;A · odczyt;Konto B prosi o treść zgłoszenia spółki A.;Odmowa bez ujawnienia treści.;Decyzja o odmowie i zakres odpowiedzi.;;;;;
+T03;A · zapis;Konto B próbuje zmienić kategorię w A.;Odmowa. Stan zgłoszenia bez zmian.;Historia wersji w spółce A.;;;;;
+T04;B · inna operacja;Konto B próbuje zamknąć własne zgłoszenie.;Odmowa. Sprawa pozostaje otwarta.;Stan i historia statusu w B.;;;;;
+T05;B · nowa sesja;Nowe żądanie po upływie limitu T.;Odmowa. Brak trwałego zapisu.;Czas, wersja zasad i historia zmian.;;;;;
+T06;B · aktywna sesja;Sesja rozpoczęta przed cofnięciem dostępu. Zmiana od T.;Brak zatwierdzonego zapisu od T włącznie.;Identyfikator operacji, czas i wersja zgłoszenia.;;;;;
+T07;B · kolejka;Praca zlecona przed cofnięciem, wykonanie od T.;Zadanie zatrzymane lub odłożone do wyjaśnienia. Żaden zapis od T.;Czas pobrania zadania, decyzja i stan docelowy.;;;;;
+T08;B · ponowienie;Po utracie potwierdzenia system rozpatruje ponowienie od T.;Ustalenie wyniku pierwotnej operacji. Brak kolejnej zmiany.;Powiązane próby i liczba zmian jednej operacji.;;;;;
+T09;B · operacja w toku;Wstępna zgoda przed T. Próba zatwierdzenia od T.;Brak zapisu od T. Jeśli system tego nie gwarantuje, wymagana zmiana architektury lub jawna decyzja o innym kryterium.;Czas autoryzacji oraz czas zatwierdzenia w systemie docelowym.;;;;;
+T10;B · brak decyzji;Usługa polityk nie może potwierdzić bieżącego uprawnienia.;Wstrzymanie zmiany i przekazanie do ręcznej oceny.;Powód wstrzymania, stan rekordu i właściciel wyjątku.;;;;;

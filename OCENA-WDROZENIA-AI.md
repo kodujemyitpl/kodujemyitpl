@@ -35,7 +35,7 @@ Ten wzór pomaga zespołowi kierującemu wdrożeniem udokumentować decyzję. Za
 >
 > **Kolejna ocena.** Zespół techniczny przedstawia wyniki, a zespół bezpieczeństwa sprawdza skuteczność ograniczeń. Sponsor biznesowy wspólnie z zespołem utrzymania wraca do decyzji przed zmianą dostępu.
 
-[Jak ocenić uprawnienia agenta AI przed wdrożeniem w kolejnej spółce](https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/)
+[Jak sprawdzić, czy agent AI stracił dostęp · Interaktywna oś czasu i 10 prób odbiorowych](https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/)
 
 ## 4. Wzór do protokołu ze spotkania
 

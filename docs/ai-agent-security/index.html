@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI agent security across subsidiaries | Marcin Słowiński</title>
+    <title>AI agent security after access revocation | Marcin Słowiński</title>
     <meta
       name="description"
-      content="How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record."
+      content="Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests."
     />
     <meta name="theme-color" content="#02111e" />
     <meta name="referrer" content="no-referrer" />
@@ -34,11 +34,11 @@
     <meta property="og:locale" content="en_US" />
     <meta
       property="og:title"
-      content="AI agent security across subsidiaries | Marcin Słowiński"
+      content="AI agent security after access revocation | Marcin Słowiński"
     />
     <meta
       property="og:description"
-      content="How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record."
+      content="Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests."
     />
     <meta
       property="og:url"
@@ -46,18 +46,18 @@
     />
     <meta
       property="og:image"
-      content="https://kodujemyitpl.github.io/kodujemyitpl/falcon.jpg"
+      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
     />
     <meta
       property="og:image:alt"
-      content="A falcon, Marcin Słowiński’s avatar"
+      content="A glass walkway connecting two separate office buildings"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Should you roll out the AI agent to a second subsidiary?",
-        "description": "How to review AI agent permissions before an enterprise rollout. Four questions for the executive sponsor, CIO and CISO, with a sample decision record.",
+        "headline": "Why can an AI agent still write after access is revoked?",
+        "description": "Test whether revoking an AI agent’s access actually stops queued work. Compare two architectures, explore a timeline and download ten acceptance tests.",
         "inLanguage": "en",
         "mainEntityOfPage": "https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/",
         "datePublished": "2026-12-30",
@@ -67,11 +67,17 @@
           "name": "Marcin Słowiński",
           "url": "https://kodujemyitpl.github.io/kodujemyitpl/",
           "sameAs": ["https://github.com/kodujemyitpl"]
-        }
+        },
+        "image": [
+          "https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
+        ],
+        "dateModified": "2026-12-30"
       }
     </script>
     <link rel="stylesheet" href="../profile.css" />
     <link rel="stylesheet" href="../article.css" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script defer src="../revocation.js"></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Skip to content</a>
@@ -92,127 +98,477 @@
     </header>
     <main id="main">
       <article>
-        <div class="opening reading">
-          <p class="topic">AI agent security</p>
-          <h1>Should you roll out the AI agent to a second subsidiary?</h1>
-          <div class="byline">
-            <a rel="author" href="../"
-              ><img src="../favicon.png" width="40" height="40" alt="" />Marcin
-              Słowiński</a
-            >
-            <time datetime="2026-12-30">30 December 2026</time>
+        <div class="opening wrap">
+          <div class="intro-text">
+            <p class="topic">AI agent security</p>
+            <h1>Why can an AI agent still write after access is revoked?</h1>
+            <p class="standfirst">
+              The app denied a new request. Just 34 seconds later, a job from
+              the same agent changed a ticket. Did the shutdown work?
+            </p>
+            <div class="byline">
+              <a rel="author" href="../"
+                ><img
+                  src="../favicon.png"
+                  width="40"
+                  height="40"
+                  alt=""
+                />Marcin Słowiński</a
+              >
+              <time datetime="2026-12-30">30 December 2026</time>
+            </div>
           </div>
+          <img
+            class="bridge"
+            src="../assets/agent-security/bridge.webp"
+            srcset="
+              ../assets/agent-security/bridge-800.webp  800w,
+              ../assets/agent-security/bridge.webp     1536w
+            "
+            sizes="(max-width: 860px) 100vw, 52vw"
+            width="1536"
+            height="1024"
+            alt="A glass walkway connecting two separate office buildings"
+            fetchpriority="high"
+          />
         </div>
         <div class="light">
           <div class="reading essay">
-            <aside>
-              <p>
-                This hypothetical decision illustrates a question for the
-                executive sponsor, CIO and security lead. If we keep the model
-                and change the account it uses, which parts of the pilot
-                evidence still apply?
-              </p>
-            </aside>
+            <div class="index">
+              <a href="#design">Architecture</a
+              ><a href="#timeline">Simulation</a><a href="#tests">Test sheet</a>
+            </div>
+            <p class="lede">
+              At 10:00 an operator revokes an AI agent’s access to the ticketing
+              system. At 10:00:08 the app rejects a new request. At 10:00:42
+              ticket B-184 changes category. The job had been sitting in a queue
+              since 09:59.
+            </p>
+            <p>
+              This is a hypothetical exercise for a team about to expand a pilot
+              to another subsidiary. I would start the review with one question.
+              <strong
+                >Whose authority allowed that write to commit at
+                10:00:42?</strong
+              >
+              The answer tells us who can stop the workflow and what evidence we
+              need before approving the rollout.
+            </p>
+            <h2 id="design">Two identities make two access decisions</h2>
+            <p>
+              Company A uses an agent to classify support tickets. Company B
+              wants the same model. In the new integration, the agent submits a
+              proposed change to a queue. The app checks the agent’s permissions
+              at submission. A separate worker applies the change using its own
+              service account, shared across the group.
+            </p>
+            <p>
+              In that arrangement, an administrator can successfully block the
+              agent at the front door while the worker still has permission to
+              process accepted jobs. I would separate two questions. Which
+              tickets can the worker touch? How long does its authority to
+              perform a given action last?
+            </p>
+            <figure class="scopes">
+              <div>
+                <div class="variant">
+                  <h3>Group identity</h3>
+                  <svg
+                    viewBox="0 0 352 176"
+                    role="img"
+                    aria-label="The group identity can change categories in both A and B."
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="83"
+                      y="4"
+                      width="186"
+                      height="42"
+                      rx="5"
+                      fill="#082336"
+                    />
+                    <text x="176" y="30" fill="white">Shared account</text>
+                    <path
+                      d="M176 46V66H87V121"
+                      stroke="#9b431e"
+                      stroke-width="2.5"
+                      fill="none"
+                      stroke-dasharray="none"
+                    />
+                    <path
+                      d="M176 46V66H265V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                    />
+                    <rect
+                      x="8"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#9b431e"
+                      stroke-width="1.5"
+                      fill="#f7e5d7"
+                    />
+                    <rect
+                      x="186"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#d4f4ee"
+                    />
+                    <path
+                      d="M80 114L87 122L94 114"
+                      fill="none"
+                      stroke="#9b431e"
+                      stroke-width="2.5"
+                      opacity="1"
+                    />
+                    <path
+                      d="M80 109L94 121M80 121L94 109"
+                      stroke="#9b431e"
+                      stroke-width="3"
+                      opacity="0"
+                    />
+                    <path
+                      d="M258 114L265 122L272 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                    />
+                    <text x="87" y="154" fill="#082336">Company A</text>
+                    <text x="265" y="154" fill="#082336">Company B</text>
+                    <text x="45" y="99" fill="#9b431e" class="verb">Write</text>
+                    <text x="306" y="99" fill="#00675e" class="verb">
+                      Write
+                    </text>
+                  </svg>
+                  <p>
+                    The group identity can change categories in both A and B.
+                  </p>
+                </div>
+                <div class="variant">
+                  <h3>Isolated identity</h3>
+                  <svg
+                    viewBox="0 0 352 176"
+                    role="img"
+                    aria-label="The B identity can change categories only in B."
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="83"
+                      y="4"
+                      width="186"
+                      height="42"
+                      rx="5"
+                      fill="#082336"
+                    />
+                    <text x="176" y="30" fill="white">B service account</text>
+                    <path
+                      d="M176 46V66H87V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                      stroke-dasharray="5 4"
+                    />
+                    <path
+                      d="M176 46V66H265V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                    />
+                    <rect
+                      x="8"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#fff"
+                    />
+                    <rect
+                      x="186"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#d4f4ee"
+                    />
+                    <path
+                      d="M80 114L87 122L94 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      opacity="0"
+                    />
+                    <path
+                      d="M80 109L94 121M80 121L94 109"
+                      stroke="#00675e"
+                      stroke-width="3"
+                      opacity="1"
+                    />
+                    <path
+                      d="M258 114L265 122L272 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                    />
+                    <text x="87" y="154" fill="#082336">Company A</text>
+                    <text x="265" y="154" fill="#082336">Company B</text>
+                    <text x="45" y="99" fill="#00675e" class="verb">
+                      Denied
+                    </text>
+                    <text x="306" y="99" fill="#00675e" class="verb">
+                      Write
+                    </text>
+                  </svg>
+                  <p>The B identity can change categories only in B.</p>
+                </div>
+              </div>
+              <figcaption>
+                Category changes available to B’s agent. An arrow permits a
+                write. A cross marks a denial.
+              </figcaption>
+            </figure>
+            <p>
+              I would give B a dedicated identity with permission to change
+              categories on B’s own tickets. The ticketing service determines
+              record ownership from its own data. It checks the worker’s
+              identity, the company, the ticket and the action on each request.
+              The agent has no permission to close a case or send a customer a
+              reply. This applies OWASP’s guidance on
+              <a
+                href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+                >limiting agent authority</a
+              >
+              and
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+                >checking access on every request</a
+              >.
+            </p>
             <p>
               <strong
-                >I would pause the rollout if the agent could change records
-                across the group when approval covers a single
-                subsidiary.</strong
+                >A dedicated identity contains the impact within B. Timing
+                remains an open question.</strong
               >
-              The original pilot can continue while its approved conditions
-              hold.
+              A worker can identify the right company and still execute an
+              expired instruction. At write time it also needs a trusted
+              reference to the original delegation and a way to confirm that the
+              delegation is still valid.
             </p>
-            <h2>What is the board authorizing?</h2>
+            <h2>Would 30 seconds be enough?</h2>
             <p>
-              At subsidiary A, an AI agent categorizes support tickets, assigns
-              a team and drafts a reply. An employee decides whether to send it.
-              Subsidiary B wants the same workflow. Its integration uses a
-              service account that can also close tickets in every company in
-              the group.
+              For this exercise, the process owner requires that no new write
+              under that delegation may commit at or after 30 seconds from
+              revocation. Call that instant <strong>T</strong>. The 30-second
+              window is an example. In a real process, the consequences of an
+              error and the agreed shutdown procedure should inform the limit.
+            </p>
+            <figure class="experiment" id="timeline">
+              <h3>When must writes stop?</h3>
+              <p>
+                Synthetic data. Move the cutoff to evaluate the same run under a
+                different requirement.
+              </p>
+              <div class="plot" aria-hidden="true">
+                <div class="baseline"></div>
+                <div class="window"></div>
+                <span class="dot origin" style="left: 0%"><b>0 s</b></span>
+                <span class="dot" style="left: 13.33333%"><b>8 s</b></span>
+                <span class="dot changed" style="left: 70%"><b>42 s</b></span>
+                <span class="dot" style="left: 91.66667%"><b>55 s</b></span>
+                <span class="cutoff"><b>T</b></span>
+              </div>
+              <ol>
+                <li><b>0 s</b> Access revoked</li>
+                <li><b>8 s</b> App request denied</li>
+                <li><b>42 s</b> Queued write commits</li>
+                <li><b>55 s</b> Retry denied</li>
+              </ol>
+              <div class="control" hidden>
+                <label for="deadline"
+                  >Revocation window
+                  <output id="seconds" for="deadline">30 s</output></label
+                >
+                <input
+                  id="deadline"
+                  type="range"
+                  min="5"
+                  max="60"
+                  step="1"
+                  value="30"
+                />
+              </div>
+              <p role="status" id="verdict">
+                12 s late. The write at 42 s missed the 30 s cutoff.
+              </p>
+              <figcaption>
+                One 60-second run. T marks the first instant when writes are
+                forbidden. Moving the cutoff leaves the event history intact.
+              </figcaption>
+            </figure>
+            <p>
+              The denial at eight seconds concerned a fresh request in the app.
+              The write at 42 seconds came from a queued job. The failed retry
+              at 55 seconds establishes the outcome of that particular attempt.
+              Those observations cannot tell us when every path stopped working.
             </p>
             <p>
-              I would ask for two numbers before approving the rollout. How many
-              minutes does each ticket take once staff review and corrections
-              are included? How many subsidiaries can the new account write to?
-              The first number informs the investment decision. The second tells
-              us how far an error could spread.
+              With a deadline of 10:00:30, a commit at 10:00:42 is a confirmed
+              breach of 12 seconds. Even a 45-second allowance would leave us
+              without evidence that another job accepted before revocation could
+              not finish later.
             </p>
-            <h2>Four questions for the rollout review</h2>
+            <h2>Who makes the final access decision?</h2>
+            <p>
+              Consider a harder case. The worker checked its permissions at 29
+              seconds, then waited for a record lock. The transaction committed
+              at 31 seconds. The check was correct when performed. The system
+              still failed the acceptance criterion.
+            </p>
+            <p>
+              With a strict commit deadline, I would ask the system of record to
+              enforce the authorization decision and the write as one consistent
+              operation. One approach is to compare the grant version attached
+              to the job with the current version held by the service committing
+              the change. Revocation and the write need a defined order. The
+              team must also demonstrate that the revocation reaches that
+              service before T.
+            </p>
+            <p>
+              A third-party API might acknowledge a request as soon as it enters
+              a queue. I would check whether we can retrieve the final outcome
+              and prevent a later commit. If the team cannot demonstrate that
+              control, I would keep B in suggestion mode with human approval.
+              OWASP’s guidance on
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+                >a final transaction authorization check</a
+              >
+              provides a starting point. The time limit and acceptance criterion
+              are specific to this design.
+            </p>
+            <h2 id="tests">A test sheet for the rollout review</h2>
+            <p>
+              Run the exercise in an isolated environment with synthetic
+              records. Give each run an identifier linking the request, the
+              access decision and the resulting state in the ticketing system.
+              Here are four of the ten tests in the worksheet.
+            </p>
             <div class="review">
               <section>
-                <h3>Can B reproduce the business benefit?</h3>
+                <h3>B · allowed change</h3>
                 <div>
-                  <p><strong>Process owner</strong></p>
                   <p>
-                    B’s baseline, cost of review and corrections, and the
-                    threshold for further investment.
+                    B identity changes the category of B-184 before revocation.
                   </p>
+                  <p><strong>One category change. Status unchanged.</strong></p>
+                  <p>Evidence · B-184 history and operation ID.</p>
                 </div>
               </section>
               <section>
-                <h3>Which actions have we authorized?</h3>
+                <h3>A · write</h3>
                 <div>
-                  <p><strong>Application owner</strong></p>
-                  <p>
-                    Permitted changes, explicit exclusions and the service
-                    account in scope.
-                  </p>
+                  <p>B identity requests a category change in A.</p>
+                  <p><strong>Denied. No change to the ticket.</strong></p>
+                  <p>Evidence · Ticket history in A.</p>
                 </div>
               </section>
               <section>
-                <h3>Does the application enforce those limits?</h3>
+                <h3>B · queue</h3>
                 <div>
-                  <p><strong>Integration and security teams</strong></p>
+                  <p>A job submitted before revocation runs at or after T.</p>
                   <p>
-                    Test records from an isolated environment with synthetic
-                    data, including the final state of each ticket.
+                    <strong
+                      >Hold for review or stop the job. No write at or after
+                      T.</strong
+                    >
                   </p>
+                  <p>Evidence · Dequeue time, decision and final state.</p>
                 </div>
               </section>
               <section>
-                <h3>Who can stop the workflow?</h3>
+                <h3>B · in flight</h3>
                 <div>
-                  <p><strong>Operations lead</strong></p>
                   <p>
-                    Results of a shutdown exercise, the manual fallback and a
-                    named person with authority to restart.
+                    Initial approval before T. Commit attempted at or after T.
+                  </p>
+                  <p>
+                    <strong
+                      >No write at or after T. If unsupported, redesign or
+                      explicitly agree a different criterion.</strong
+                    >
+                  </p>
+                  <p>
+                    Evidence · Time of authorization and time of commit at the
+                    destination.
                   </p>
                 </div>
               </section>
             </div>
+            <a
+              class="download"
+              href="../assets/agent-security/acceptance-tests.csv"
+              download
+              >Download 10 acceptance tests as CSV
+              <span aria-hidden="true">↓</span></a
+            >
             <p>
-              For this example, I would ask for evidence of three outcomes.
-              Changing a ticket category in B succeeds. The same change in A is
-              denied and the ticket stays untouched. Closing a ticket in B is
-              denied as well. The team should be able to show that the ticketing
-              system enforces those restrictions.
+              I would compare the time of revocation with the commit time
+              recorded by the destination. A central logging service may ingest
+              that event later. If clock accuracy leaves the sequence of events
+              around T uncertain, record the test as inconclusive. The
               <a
-                href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
-                >OWASP describes the risks of excessive permissions and autonomy
-                in AI agents</a
-              >.
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+                >OWASP logging guidance</a
+              >
+              covers the information needed to correlate events.
             </p>
-            <h2>Suggested decision record</h2>
+            <p>
+              A missing response leaves the outcome open. Before retrying, the
+              worker checks whether that operation changed the ticket. An
+              unresolved result goes to a human reviewer. Revocation cannot
+              restore the previous ticket version. Any correction requires its
+              own decision and audit trail.
+            </p>
+            <h2>The decision I would record</h2>
             <blockquote>
               <p>
-                Continue the existing pilot in A. Authorize testing with
-                synthetic records in B. Before production access is granted, the
-                application owner will present the revised account permissions
-                and the security and operations teams will confirm test results.
-                The sponsor will review B’s cost per ticket before funding the
-                next phase. Any subsequent change in access scope triggers a
-                fresh review.
+                Company B may use the agent to suggest ticket categories.
+                Automated writes remain disabled. In test B-184, a queued job
+                committed 12 seconds after the agreed deadline.
               </p>
             </blockquote>
             <p>
-              Record names, due dates and the expiry date of the authorization
-              at the meeting. The
+              The integration owner demonstrates how to stop work in flight.
+              Security repeats the active session, queue and retry tests.
+              Operations rehearses the manual handover and reconciles every
+              unconfirmed outcome. The person authorized to accept residual risk
+              then decides whether B can enable writes.
+            </p>
+            <p>
+              I would also attach the cost per ticket, including human review
+              and corrections. A reliable stop mechanism settles only one of the
+              questions that determine whether the expansion is worth funding.
+            </p>
+            <p>
               <a
                 href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/AI-DEPLOYMENT-REVIEW.md"
-                >enterprise AI deployment review template</a
+                >Deployment decision template</a
               >
-              includes a fuller decision record for the programme.
             </p>
+            <aside>
+              The scenario and timings are fictional. AI assisted in preparing
+              the text, simulation and illustration.
+            </aside>
           </div>
         </div>
       </article>

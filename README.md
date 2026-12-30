@@ -29,7 +29,7 @@ A pilot performs well in one division. A second division wants to use the same a
 
 I would keep the existing scope, narrow the new permissions and require evidence that the agent cannot cross the division boundary. The original evaluation still tells us something about model quality. It tells us very little about this new operational risk.
 
-[Four questions for the CIO and CISO before expanding an AI rollout](https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/)
+[AI agent security after revocation · Interactive timeline and 10 acceptance tests](https://kodujemyitpl.github.io/kodujemyitpl/ai-agent-security/)
 
 [Read my enterprise AI deployment review](AI-DEPLOYMENT-REVIEW.md) · [Polska wersja dokumentu](OCENA-WDROZENIA-AI.md)
 

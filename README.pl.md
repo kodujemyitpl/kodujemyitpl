@@ -27,7 +27,7 @@ Pilotaż w jednej spółce przynosi dobre wyniki. Druga spółka chce uruchomić
 
 Pozostawiłbym obecny zakres. Rozszerzenie uzależniłbym od ograniczenia uprawnień i testu potwierdzającego, że agent nie może zmienić danych innej spółki. Wyniki pilotażu mówią wiele o jakości modelu. Nie rozstrzygają, czy nowe uprawnienia są właściwe.
 
-[Jak ocenić uprawnienia agenta AI przed wdrożeniem w kolejnej spółce](https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/)
+[Jak sprawdzić, czy agent AI stracił dostęp · Interaktywna oś czasu i 10 prób odbiorowych](https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/)
 
 [Moje kryteria oceny gotowości do wdrożenia AI](OCENA-WDROZENIA-AI.md) · [English version](AI-DEPLOYMENT-REVIEW.md)
 

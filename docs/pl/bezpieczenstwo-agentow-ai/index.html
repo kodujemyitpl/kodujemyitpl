@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Bezpieczeństwo agentów AI w grupie spółek | Marcin Słowiński</title>
+    <title>
+      Bezpieczeństwo agentów AI po cofnięciu dostępu | Marcin Słowiński
+    </title>
     <meta
       name="description"
-      content="Jak ocenić bezpieczeństwo agentów AI przed rozszerzeniem wdrożenia? Cztery pytania dla zarządu, IT i CISO oraz przykład decyzji o dostępie do danych."
+      content="Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych."
     />
     <meta name="theme-color" content="#02111e" />
     <meta name="referrer" content="no-referrer" />
@@ -34,11 +36,11 @@
     <meta property="og:locale" content="pl_PL" />
     <meta
       property="og:title"
-      content="Bezpieczeństwo agentów AI w grupie spółek | Marcin Słowiński"
+      content="Bezpieczeństwo agentów AI po cofnięciu dostępu | Marcin Słowiński"
     />
     <meta
       property="og:description"
-      content="Jak ocenić bezpieczeństwo agentów AI przed rozszerzeniem wdrożenia? Cztery pytania dla zarządu, IT i CISO oraz przykład decyzji o dostępie do danych."
+      content="Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych."
     />
     <meta
       property="og:url"
@@ -46,18 +48,18 @@
     />
     <meta
       property="og:image"
-      content="https://kodujemyitpl.github.io/kodujemyitpl/falcon.jpg"
+      content="https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
     />
     <meta
       property="og:image:alt"
-      content="Sokół, awatar Marcina Słowińskiego"
+      content="Przeszklona kładka łącząca dwa oddzielne biurowce"
     />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Czy rozszerzyć wdrożenie agenta AI na kolejną spółkę?",
-        "description": "Jak ocenić bezpieczeństwo agentów AI przed rozszerzeniem wdrożenia? Cztery pytania dla zarządu, IT i CISO oraz przykład decyzji o dostępie do danych.",
+        "headline": "Agent AI stracił dostęp. Dlaczego nadal zmienia dane?",
+        "description": "Jak sprawdzić, czy odebranie uprawnień zatrzymało agenta AI we wszystkich spółkach? Dwie architektury, interaktywna oś czasu i 10 prób odbiorowych.",
         "inLanguage": "pl",
         "mainEntityOfPage": "https://kodujemyitpl.github.io/kodujemyitpl/pl/bezpieczenstwo-agentow-ai/",
         "datePublished": "2026-12-30",
@@ -67,11 +69,17 @@
           "name": "Marcin Słowiński",
           "url": "https://kodujemyitpl.github.io/kodujemyitpl/pl/",
           "sameAs": ["https://github.com/kodujemyitpl"]
-        }
+        },
+        "image": [
+          "https://kodujemyitpl.github.io/kodujemyitpl/assets/agent-security/bridge.webp"
+        ],
+        "dateModified": "2026-12-30"
       }
     </script>
     <link rel="stylesheet" href="../../profile.css" />
     <link rel="stylesheet" href="../../article.css" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script defer src="../../revocation.js"></script>
   </head>
   <body id="top">
     <a href="#main" class="skip">Przejdź do treści</a>
@@ -92,129 +100,483 @@
     </header>
     <main id="main">
       <article>
-        <div class="opening reading">
-          <p class="topic">Bezpieczeństwo agentów AI</p>
-          <h1>Czy rozszerzyć wdrożenie agenta AI na kolejną spółkę?</h1>
-          <div class="byline">
-            <a rel="author" href="../"
-              ><img
-                src="../../favicon.png"
-                width="40"
-                height="40"
-                alt=""
-              />Marcin Słowiński</a
-            >
-            <time datetime="2026-12-30">30 grudnia 2026</time>
+        <div class="opening wrap">
+          <div class="intro-text">
+            <p class="topic">Bezpieczeństwo agentów AI</p>
+            <h1>Agent AI stracił dostęp. Dlaczego nadal zmienia dane?</h1>
+            <p class="standfirst">
+              Aplikacja odrzuciła nowe żądanie. 34 sekundy później zadanie tego
+              samego agenta zmieniło kategorię zgłoszenia. Czy zatrzymanie
+              systemu rzeczywiście zadziałało?
+            </p>
+            <div class="byline">
+              <a rel="author" href="../"
+                ><img
+                  src="../../favicon.png"
+                  width="40"
+                  height="40"
+                  alt=""
+                />Marcin Słowiński</a
+              >
+              <time datetime="2026-12-30">30 grudnia 2026</time>
+            </div>
           </div>
+          <img
+            class="bridge"
+            src="../../assets/agent-security/bridge.webp"
+            srcset="
+              ../../assets/agent-security/bridge-800.webp  800w,
+              ../../assets/agent-security/bridge.webp     1536w
+            "
+            sizes="(max-width: 860px) 100vw, 52vw"
+            width="1536"
+            height="1024"
+            alt="Przeszklona kładka łącząca dwa oddzielne biurowce"
+            fetchpriority="high"
+          />
         </div>
         <div class="light">
           <div class="reading essay">
-            <aside>
-              <p>
-                Przykładowa decyzja dla zarządu, dyrektora IT i osoby
-                odpowiedzialnej za bezpieczeństwo. Model pozostaje ten sam. Jak
-                zmiana konta technicznego wpływa na ryzyko?
-              </p>
-            </aside>
+            <div class="index">
+              <a href="#design">Architektura</a><a href="#timeline">Symulacja</a
+              ><a href="#tests">Arkusz prób</a>
+            </div>
+            <p class="lede">
+              Jest 10:00. Osoba dyżurująca wyłącza dostęp agenta do systemu
+              zgłoszeń. O 10:00:08 aplikacja pokazuje pierwszą odmowę. O
+              10:00:42 w historii sprawy B-184 pojawia się zmiana kategorii.
+              Zlecenie czekało w kolejce od 09:59.
+            </p>
+            <p>
+              To fikcyjny scenariusz do przećwiczenia przed rozszerzeniem
+              pilotażu na kolejną spółkę. Postawiłbym zespołowi jedno pytanie.
+              <strong
+                >Jakie uprawnienie pozwoliło zatwierdzić zapis o
+                10:00:42?</strong
+              >
+              Z odpowiedzi będzie wynikało, kto może zatrzymać proces i jakiego
+              dowodu potrzebujemy do decyzji o uruchomieniu.
+            </p>
+            <h2 id="design">Dwa konta, dwie różne decyzje o dostępie</h2>
+            <p>
+              W spółce A agent klasyfikuje zgłoszenia. Zespół B chce użyć tego
+              samego modelu. W nowej integracji agent przekazuje propozycję do
+              kolejki, a osobna usługa wykonuje zmianę. Przed przyjęciem zadania
+              aplikacja sprawdza uprawnienia agenta. Usługa zapisuje zmianę na
+              własnym koncie technicznym, wspólnym dla całej grupy.
+            </p>
+            <p>
+              W takiej konfiguracji administrator może skutecznie zamknąć
+              agentowi wejście do aplikacji, podczas gdy usługa nadal ma prawo
+              realizować przyjęte zlecenia. Rozdzieliłbym dwa pytania. Do
+              których zgłoszeń może sięgnąć usługa? Jak długo ważna jest zgoda
+              na konkretną zmianę?
+            </p>
+            <figure class="scopes">
+              <div>
+                <div class="variant">
+                  <h3>Wspólna tożsamość</h3>
+                  <svg
+                    viewBox="0 0 352 176"
+                    role="img"
+                    aria-label="Konto grupowe może zmieniać kategorie w A i B."
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="83"
+                      y="4"
+                      width="186"
+                      height="42"
+                      rx="5"
+                      fill="#082336"
+                    />
+                    <text x="176" y="30" fill="white">Wspólne konto</text>
+                    <path
+                      d="M176 46V66H87V121"
+                      stroke="#9b431e"
+                      stroke-width="2.5"
+                      fill="none"
+                      stroke-dasharray="none"
+                    />
+                    <path
+                      d="M176 46V66H265V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                    />
+                    <rect
+                      x="8"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#9b431e"
+                      stroke-width="1.5"
+                      fill="#f7e5d7"
+                    />
+                    <rect
+                      x="186"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#d4f4ee"
+                    />
+                    <path
+                      d="M80 114L87 122L94 114"
+                      fill="none"
+                      stroke="#9b431e"
+                      stroke-width="2.5"
+                      opacity="1"
+                    />
+                    <path
+                      d="M80 109L94 121M80 121L94 109"
+                      stroke="#9b431e"
+                      stroke-width="3"
+                      opacity="0"
+                    />
+                    <path
+                      d="M258 114L265 122L272 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                    />
+                    <text x="87" y="154" fill="#082336">Spółka A</text>
+                    <text x="265" y="154" fill="#082336">Spółka B</text>
+                    <text x="45" y="99" fill="#9b431e" class="verb">Zapis</text>
+                    <text x="306" y="99" fill="#00675e" class="verb">
+                      Zapis
+                    </text>
+                  </svg>
+                  <p>Konto grupowe może zmieniać kategorie w A i B.</p>
+                </div>
+                <div class="variant">
+                  <h3>Izolacja spółki</h3>
+                  <svg
+                    viewBox="0 0 352 176"
+                    role="img"
+                    aria-label="Tożsamość dla B może zmieniać kategorie tylko w B."
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <rect
+                      x="83"
+                      y="4"
+                      width="186"
+                      height="42"
+                      rx="5"
+                      fill="#082336"
+                    />
+                    <text x="176" y="30" fill="white">Konto spółki B</text>
+                    <path
+                      d="M176 46V66H87V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                      stroke-dasharray="5 4"
+                    />
+                    <path
+                      d="M176 46V66H265V121"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      fill="none"
+                    />
+                    <rect
+                      x="8"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#fff"
+                    />
+                    <rect
+                      x="186"
+                      y="124"
+                      width="158"
+                      height="47"
+                      rx="4"
+                      stroke="#00675e"
+                      stroke-width="1.5"
+                      fill="#d4f4ee"
+                    />
+                    <path
+                      d="M80 114L87 122L94 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                      opacity="0"
+                    />
+                    <path
+                      d="M80 109L94 121M80 121L94 109"
+                      stroke="#00675e"
+                      stroke-width="3"
+                      opacity="1"
+                    />
+                    <path
+                      d="M258 114L265 122L272 114"
+                      fill="none"
+                      stroke="#00675e"
+                      stroke-width="2.5"
+                    />
+                    <text x="87" y="154" fill="#082336">Spółka A</text>
+                    <text x="265" y="154" fill="#082336">Spółka B</text>
+                    <text x="45" y="99" fill="#00675e" class="verb">
+                      Odmowa
+                    </text>
+                    <text x="306" y="99" fill="#00675e" class="verb">
+                      Zapis
+                    </text>
+                  </svg>
+                  <p>Tożsamość dla B może zmieniać kategorie tylko w B.</p>
+                </div>
+              </div>
+              <figcaption>
+                Zakres zmiany kategorii dla agenta spółki B. Strzałka oznacza
+                dozwolony zapis, krzyżyk oznacza odmowę.
+              </figcaption>
+            </figure>
+            <p>
+              Wybrałbym osobną tożsamość dla B z prawem zmiany kategorii w jej
+              własnych sprawach. System zgłoszeniowy ustala właściciela rekordu
+              na podstawie swoich danych. Dla każdej operacji sprawdza tożsamość
+              usługi, spółkę, zgłoszenie i rodzaj zmiany. Agent nie dostaje
+              uprawnień do zamknięcia sprawy ani wysyłki do klienta. Tak stosuję
+              zalecenia OWASP dotyczące
+              <a
+                href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+                >ograniczania autonomii agentów</a
+              >
+              i
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+                >kontroli dostępu przy każdym żądaniu</a
+              >.
+            </p>
             <p>
               <strong
-                >Wstrzymałbym rozszerzenie, jeśli konto agenta pozwala zmieniać
-                dane całej grupy, a zgodę wydano dla jednej spółki.</strong
+                >Oddzielne konto ogranicza zasięg błędu do B. Nadal pozostaje
+                problem czasu.</strong
               >
-              Równolegle można kontynuować pilotaż w dotychczasowych granicach,
-              o ile jego warunki nadal są spełnione.
+              Usługa może poprawnie rozpoznać spółkę, a mimo to wykonać zadanie
+              po wycofaniu zgody. Dlatego przy zapisie potrzebuje także
+              wiarygodnego identyfikatora delegacji i potwierdzenia, że ta
+              delegacja pozostaje ważna.
             </p>
-            <h2>Co tak naprawdę zatwierdza zarząd?</h2>
+            <h2>Czy 30 sekund wystarczy?</h2>
             <p>
-              W spółce A agent porządkuje zgłoszenia serwisowe. Zmienia
-              kategorię, wskazuje zespół i przygotowuje treść odpowiedzi.
-              Pracownik decyduje o wysyłce. Spółka B chce wykorzystać ten sam
-              proces. Jej integracja działa na koncie, które może też zamykać
-              zgłoszenia we wszystkich spółkach grupy.
+              W tym przykładzie właściciel procesu ustalił, że po upływie 30
+              sekund od cofnięcia zgody system docelowy nie może zatwierdzić
+              żadnej nowej zmiany z tej delegacji. Nazwijmy ten moment
+              <strong>T</strong>. To warunek przyjęty do ćwiczenia. W
+              rzeczywistym procesie limit powinien wynikać z konsekwencji błędu
+              i uzgodnionego sposobu zatrzymania pracy.
+            </p>
+            <figure class="experiment" id="timeline">
+              <h3>Kiedy najpóźniej zapis musi przestać działać?</h3>
+              <p>
+                Dane przykładowe. Zmień dopuszczalny czas blokady i oceń tę samą
+                próbę.
+              </p>
+              <div class="plot" aria-hidden="true">
+                <div class="baseline"></div>
+                <div class="window"></div>
+                <span class="dot origin" style="left: 0%"><b>0 s</b></span>
+                <span class="dot" style="left: 13.33333%"><b>8 s</b></span>
+                <span class="dot changed" style="left: 70%"><b>42 s</b></span>
+                <span class="dot" style="left: 91.66667%"><b>55 s</b></span>
+                <span class="cutoff"><b>T</b></span>
+              </div>
+              <ol>
+                <li><b>0 s</b> Decyzja o cofnięciu</li>
+                <li><b>8 s</b> Odmowa w aplikacji</li>
+                <li><b>42 s</b> Zapis z kolejki</li>
+                <li><b>55 s</b> Odmowa ponowienia</li>
+              </ol>
+              <div class="control" hidden>
+                <label for="deadline"
+                  >Limit od cofnięcia dostępu
+                  <output id="seconds" for="deadline">30 s</output></label
+                >
+                <input
+                  id="deadline"
+                  type="range"
+                  min="5"
+                  max="60"
+                  step="1"
+                  value="30"
+                />
+              </div>
+              <p role="status" id="verdict">
+                Przekroczenie o 12 s. Zapis po 42 s naruszył limit 30 s.
+              </p>
+              <figcaption>
+                Przebieg jednej próby w ciągu 60 sekund. Litera T oznacza
+                początek zakazu zapisu. Zmiana limitu nie zmienia historii
+                operacji.
+              </figcaption>
+            </figure>
+            <p>
+              Odmowa po ośmiu sekundach dotyczyła nowego żądania w aplikacji.
+              Zapis po 42 sekundach pochodził z kolejki. Odrzucone ponowienie po
+              55 sekundach dowodzi wyłącznie wyniku tej jednej próby. Z tych
+              trzech obserwacji nie da się ustalić chwili, w której wszystkie
+              ścieżki przestały działać.
             </p>
             <p>
-              Przed podjęciem decyzji proszę o dwie liczby. Ile minut zajmuje
-              obsługa zgłoszenia po uwzględnieniu kontroli człowieka i poprawek?
-              W ilu spółkach nowe konto rzeczywiście może zmienić dane? Pierwsza
-              pozwala ocenić sens inwestycji. Druga pokazuje możliwy zasięg
-              błędu.
+              Jeżeli terminem jest 10:00:30, a system zatwierdził zmianę o
+              10:00:42, mamy potwierdzone przekroczenie o 12 sekund. Nawet przy
+              limicie 45 sekund wciąż brakuje dowodu, że przyjęta wcześniej
+              operacja nie może zakończyć się później.
             </p>
-            <h2>Cztery pytania na spotkanie decyzyjne</h2>
+            <h2>Gdzie powinna zapaść ostatnia decyzja?</h2>
+            <p>
+              Rozważmy trudniejszy przypadek. Usługa sprawdziła uprawnienia po
+              29 sekundach, po czym czekała na zwolnienie rekordu. Zapis
+              zatwierdzono po 31 sekundach. Sprawdzenie było poprawne w chwili
+              wykonania, a warunek odbioru i tak został naruszony.
+            </p>
+            <p>
+              Przy takim wymaganiu oczekiwałbym, że system docelowy rozstrzyga
+              ważność zgody i zapis w ramach jednej spójnej operacji. Można na
+              przykład wymagać zgodności wersji uprawnienia przypisanej do
+              zadania z bieżącą wersją w systemie, który zatwierdza zmianę.
+              Cofnięcie zgody i zapis muszą mieć jednoznaczną kolejność. Zespół
+              musi też wykazać, że informacja o cofnięciu dotrze do tego systemu
+              przed T.
+            </p>
+            <p>
+              W przypadku zewnętrznego API dostawca może oferować wyłącznie
+              potwierdzenie przyjęcia żądania. Wtedy sprawdziłbym, czy można
+              odczytać wynik operacji i uniemożliwić jej późniejsze
+              zatwierdzenie. Gdy nie da się tego wykazać, pozostawiłbym w B
+              przygotowanie propozycji do ręcznej akceptacji. Zasada
+              <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html"
+                >końcowej kontroli transakcji opisana przez OWASP</a
+              >
+              jest tu punktem wyjścia. Limit czasu i warunek odbioru są częścią
+              tego konkretnego projektu.
+            </p>
+            <h2 id="tests">Jak odebrać integrację przed uruchomieniem</h2>
+            <p>
+              Próby wykonujemy w odizolowanym środowisku na fikcyjnych danych.
+              Każda ma identyfikator łączący zlecenie, decyzję o dostępie i stan
+              w systemie docelowym. Poniżej cztery z dziesięciu pozycji arkusza.
+            </p>
             <div class="review">
               <section>
-                <h3>Czy efekt pilotażu da się powtórzyć w B?</h3>
+                <h3>B · dozwolona zmiana</h3>
                 <div>
-                  <p><strong>Osoba odpowiedzialna za proces</strong></p>
                   <p>
-                    Wynik wyjściowy w B, koszt kontroli i poprawek oraz próg
-                    uzasadniający dalsze finansowanie.
+                    Konto B zmienia kategorię B-184 przed cofnięciem dostępu.
                   </p>
+                  <p>
+                    <strong>Jedna zmiana kategorii, bez zmiany statusu.</strong>
+                  </p>
+                  <p>Dowód · Historia wersji B-184 i identyfikator operacji.</p>
                 </div>
               </section>
               <section>
-                <h3>Jakie operacje dopuszczamy?</h3>
+                <h3>A · zapis</h3>
                 <div>
-                  <p><strong>Właściciel aplikacji</strong></p>
-                  <p>
-                    Lista dozwolonych zmian, jednoznaczne wyłączenia i
-                    przypisane konto.
-                  </p>
+                  <p>Konto B próbuje zmienić kategorię w A.</p>
+                  <p><strong>Odmowa. Stan zgłoszenia bez zmian.</strong></p>
+                  <p>Dowód · Historia wersji w spółce A.</p>
                 </div>
               </section>
               <section>
-                <h3>Czy aplikacja wymusza te granice?</h3>
+                <h3>B · kolejka</h3>
                 <div>
-                  <p><strong>Zespoły integracji i bezpieczeństwa</strong></p>
+                  <p>Praca zlecona przed cofnięciem, wykonanie od T.</p>
                   <p>
-                    Wyniki prób w odizolowanym środowisku testowym na fikcyjnych
-                    danych wraz ze stanem zgłoszenia po każdej próbie.
+                    <strong
+                      >Zadanie zatrzymane lub odłożone do wyjaśnienia. Żaden
+                      zapis od T.</strong
+                    >
                   </p>
+                  <p>Dowód · Czas pobrania zadania, decyzja i stan docelowy.</p>
                 </div>
               </section>
               <section>
-                <h3>Kto może zatrzymać proces?</h3>
+                <h3>B · operacja w toku</h3>
                 <div>
-                  <p><strong>Zespół operacyjny</strong></p>
+                  <p>Wstępna zgoda przed T. Próba zatwierdzenia od T.</p>
                   <p>
-                    Wynik ćwiczenia, sposób powrotu do obsługi ręcznej i
-                    wskazanie osoby uprawnionej do wznowienia pracy.
+                    <strong
+                      >Brak zapisu od T. Jeśli system tego nie gwarantuje,
+                      wymagana zmiana architektury lub jawna decyzja o innym
+                      kryterium.</strong
+                    >
+                  </p>
+                  <p>
+                    Dowód · Czas autoryzacji oraz czas zatwierdzenia w systemie
+                    docelowym.
                   </p>
                 </div>
               </section>
             </div>
+            <a
+              class="download"
+              href="../../assets/agent-security/proby-odbiorowe.csv"
+              download
+              >Pobierz 10 prób odbiorowych w CSV
+              <span aria-hidden="true">↓</span></a
+            >
             <p>
-              W opisywanym przypadku oczekuję trzech wyników testu. Zmiana
-              kategorii w B działa. Zmiana kategorii w A jest odrzucana i
-              zgłoszenie pozostaje bez zmian. Zamknięcie sprawy w B również jest
-              odrzucane. Zespół powinien móc wykazać, że ograniczenia egzekwuje
-              system obsługujący zgłoszenia.
+              Porównywałbym czas cofnięcia uprawnień z momentem zatwierdzenia
+              zmiany w systemie docelowym. Czas dotarcia wpisu do centralnego
+              dziennika może być późniejszy. Jeśli dokładność zegarów nie
+              pozwala ustalić kolejności zdarzeń przy granicy T, oznaczam wynik
+              jako nierozstrzygnięty.
               <a
-                href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
-                >OWASP opisuje ryzyko nadmiernych uprawnień i autonomii agentów
-                AI</a
-              >.
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+                >Wskazówki OWASP dotyczące dzienników</a
+              >
+              pomagają dobrać dane potrzebne do powiązania zdarzeń.
             </p>
-            <h2>Jak zapisać decyzję w protokole?</h2>
+            <p>
+              Brak odpowiedzi z API pozostawia otwarte pytanie o wynik. Przed
+              ponowieniem usługa sprawdza, czy dana operacja zmieniła rekord.
+              Jeśli wynik pozostaje nieznany, sprawa trafia do człowieka.
+              Cofnięcie dostępu nie przywróci poprzedniej wersji zgłoszenia.
+              Ewentualna korekta wymaga osobnej decyzji i śladu w historii.
+            </p>
+            <h2>Co podpisałbym na komitecie wdrożeniowym</h2>
             <blockquote>
               <p>
-                Pozostawiamy obecny pilotaż w spółce A. W spółce B dopuszczamy
-                testy na fikcyjnych danych. Przed uruchomieniem produkcyjnym
-                właściciel aplikacji przedstawia ograniczone uprawnienia konta,
-                a zespoły bezpieczeństwa i utrzymania potwierdzają wyniki prób.
-                Sponsor decyduje o finansowaniu kolejnego etapu na podstawie
-                kosztu obsługi w B. Ponowna zmiana zakresu dostępu wymaga
-                kolejnej oceny.
+                W spółce B dopuszczamy klasyfikowanie zgłoszeń w trybie
+                podpowiedzi. Automatyczny zapis pozostaje wyłączony. W próbie
+                B-184 zadanie z kolejki przekroczyło uzgodniony termin o 12
+                sekund.
               </p>
             </blockquote>
             <p>
-              Na spotkaniu warto dopisać nazwiska osób odpowiedzialnych, terminy
-              i datę wygaśnięcia zgody.
+              Właściciel integracji ma wykazać, jak wstrzymuje zadania w toku.
+              Zespół bezpieczeństwa powtarza próby z aktywną sesją, kolejką i
+              ponowieniem. Utrzymanie sprawdza przejęcie pracy przez człowieka
+              oraz rozlicza operacje bez potwierdzenia. Po zebraniu dowodów
+              osoba upoważniona do akceptacji ryzyka rozstrzyga, czy dopuścić
+              zapis.
+            </p>
+            <p>
+              Do protokołu dołączyłbym również koszt obsługi sprawy po
+              uwzględnieniu ręcznej kontroli i poprawek. Nawet poprawne
+              zatrzymanie agenta nie odpowie na pytanie, czy rozszerzenie
+              wdrożenia się opłaci.
+            </p>
+            <p>
               <a
                 href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/OCENA-WDROZENIA-AI.md"
-                >Pełny wzór oceny gotowości do wdrożenia AI</a
+                >Wzór decyzji o wdrożeniu</a
               >
-              można skopiować do dokumentacji programu.
             </p>
+            <aside>
+              Scenariusz i czasy są fikcyjne. W przygotowaniu tekstu, symulacji
+              i ilustracji wykorzystano AI.
+            </aside>
           </div>
         </div>
       </article>
