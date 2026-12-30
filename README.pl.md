@@ -1,8 +1,10 @@
-<img src="assets/banner.png" width="100%" alt="Marcin Słowiński · Kodujemy IT PL">
+<img src="assets/banner.png" width="100%" alt="Full-stack Developer · TypeScript, React, Node.js, PostgreSQL · Agenci AI i bezpieczne wdrażanie AI w firmach">
 
 [Otwórz aplikację](https://kodujemyitpl.github.io/ClaimReel/?lang=pl&yt=drOg1MMECHI&t=33) · [Kod źródłowy](https://github.com/kodujemyitpl/ClaimReel) · [Pobierz wersję offline](https://github.com/kodujemyitpl/ClaimReel/releases/latest) · [English](https://github.com/kodujemyitpl)
 
-Nazywam się **Marcin Słowiński**. Pod szyldem **Kodujemy IT PL** tworzę narzędzia do analizy nagrań, sprawdzania wypowiedzi i testowania pomysłów na automatyzację pracy.
+Jako **Full-stack Developer** tworzę aplikacje w **TypeScript** z wykorzystaniem **React, Node.js i PostgreSQL**. Buduję **agentów AI** i pomagam firmom bezpiecznie wdrażać AI.
+
+W projektach sprawdzam, jak wychwycić błędy modelu i które decyzje powinny wymagać zgody człowieka.
 
 ## Lie Detector Lab
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="Marcin Słowiński · Kodujemy IT PL · Browser tools for audio, video and automation">
+  <img src="assets/banner.png" width="100%" alt="Full-stack Developer · TypeScript, React, Node.js, PostgreSQL · AI agents and secure AI deployment">
 </p>
 
 <p align="center">
@@ -9,7 +9,9 @@
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Po polsku</a>
 </p>
 
-I'm **Marcin Słowiński**, the developer behind **Kodujemy IT PL**. I build tools that let you inspect a recording, trace a claim to its source or walk through a workflow before building an integration.
+I build full-stack applications with **TypeScript, React, Node.js and PostgreSQL**. I develop **AI agents** and help companies deploy AI securely.
+
+My projects explore two practical questions. How can you spot a model's mistakes? Which decisions should still require human approval?
 
 ## Lie Detector Lab
 
