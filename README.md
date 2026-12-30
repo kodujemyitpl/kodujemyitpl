@@ -1,56 +1,37 @@
-<p align="center">
-  <img src="assets/banner.png" width="100%" alt="Full-stack Developer · TypeScript, React, Node.js, PostgreSQL · AI agents and secure AI deployment">
-</p>
+<img src="assets/marcin-slowinski.png" width="100%" alt="Marcin Słowiński · Enterprise AI, cybersecurity and full-stack development">
 
 <p align="center">
-  <b><a href="https://kodujemyitpl.github.io/ClaimReel/?lang=en&amp;yt=drOg1MMECHI&amp;t=33">Try the live lab ↗</a></b>
-  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/ClaimReel">Source code</a>
-  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/ClaimReel/releases/latest">Offline download</a>
+  <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Po polsku</a>
+  &nbsp; · &nbsp; <a href="https://warsztatapp.pl/app/?showcase=1">Try a live demo ↗</a>
 </p>
 
-I build full-stack applications with **TypeScript, React, Node.js and PostgreSQL**. I develop **AI agents** and help companies deploy AI securely.
+I’m **Marcin Słowiński**. I deploy AI in large organizations and build the software that connects it to everyday work. My focus is **enterprise AI, cybersecurity and full-stack engineering**.
 
-My projects explore two practical questions. How can you spot a model's mistakes? Which decisions should still require human approval?
+One question I ask before giving an AI agent access to a business system is **what should happen if the agent is wrong?** The answer shapes which records it can read, what it can change and when a person must step in.
 
-## Lie Detector Lab
+## What we can build together
 
-**Can a model get the answer wrong with 82% of its trees in agreement?** Open the [study replay](https://kodujemyitpl.github.io/ClaimReel/?lang=en) and select **06 · Truth**. The first reading shows 83 out of 101 trees voting for the opposite role.
+- **An AI assistant for internal documents.** Run a private language model on your infrastructure, connect it to approved data sources and let staff review drafts before they enter the system of record.
+- **AI agents for business processes.** Connect existing applications through APIs. Define what each agent may do, when it needs approval and how the team can review an action afterwards.
+- **A security review before rollout.** Examine application permissions, data flows and dependencies across IT and operational technology (OT). Turn findings into a prioritized plan for fixes and retesting.
+- **Custom web and mobile applications.** Replace repeated data entry with a shared workflow for intake, scheduling, approvals and reporting.
 
-<a href="https://kodujemyitpl.github.io/ClaimReel/?lang=en&amp;yt=drOg1MMECHI&amp;t=33"><img src="https://raw.githubusercontent.com/kodujemyitpl/ClaimReel/main/docs/preview.png" width="100%" alt="Lie Detector Lab playing a 60 Minutes interview with separate voice and pose readings. Click to open the example."></a>
+## Engineering decisions from my projects
 
-<sub>Player screenshot from the <a href="https://www.youtube.com/watch?v=drOg1MMECHI&amp;t=33s">60 Minutes interview with Dario Amodei</a>. The two readouts count model votes and frames with visible gestures. Neither estimates a person's honesty.</sub>
+**What if someone edits an approved AI draft?** In a local assistant prototype, approval belongs to the exact text the reviewer saw. Changing the text requires a fresh review. The model has no permission to sign or send the document.
 
-**Try it yourself.** Open the [interview in desktop Chrome](https://kodujemyitpl.github.io/ClaimReel/?lang=en&yt=drOg1MMECHI&t=33), click **Analyze video** and share the current tab with audio. Prefer a local file? The [offline package](https://github.com/kodujemyitpl/ClaimReel/releases/latest) runs the models on your device.
+**Who decides the final payment amount?** In a payment integration, I moved the calculation to the server and used verified payment events to update the order. The browser handles the checkout experience.
 
-| Inside the lab | Explore the implementation |
+**How do you test a workflow before integrating it?** These two public demos use different handoffs. Both interfaces are in Polish.
+
+| Demo | What to try |
 | --- | --- |
-| **Sound** | [28 acoustic features](https://github.com/kodujemyitpl/ClaimReel/blob/main/docs/acoustic.js) extracted from two seconds of audio with JavaScript and Web Audio. |
-| **Video** | [MoveNet and TensorFlow.js](https://github.com/kodujemyitpl/ClaimReel/blob/main/docs/pose.js) track body landmarks and switch to head geometry on close-ups. |
-| **Evidence** | [Review a disputed claim](https://kodujemyitpl.github.io/ClaimReel/?lang=en&view=review) at 00:09. Scrub back to see how the evidence totals change. |
-| **Evaluation** | [Reproduce the test](https://github.com/kodujemyitpl/ClaimReel/blob/main/MODEL.md) on 40 held-out participants. Balanced accuracy was **56.9%** in a controlled Indonesian role-play study. |
+| [Workshop management](https://warsztatapp.pl/app/?showcase=1) | Open today’s schedule, pick a repair order and change its status. The demo keeps changes in the current tab. |
+| [VoiceLink](https://kodujemyitpl.github.io/voicelink-demo/) | Follow a visit form from patient check-in to reception. Use fictional data only. |
 
-## Other projects
+I also build **Android device diagnostics** and experiment with local model inference. My core stack is **TypeScript, React, Node.js and PostgreSQL**, with Python and Docker for automation and testing.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://kodujemyitpl.github.io/voicelink-demo/">VoiceLink ↗</a></h3>
-      <p><b>Interactive prototype · Polish</b></p>
-      <p>Explore a clinic check-in from both sides of the desk. Follow a visit form from patient intake to reception. Use fictional data only.</p>
-      <a href="https://kodujemyitpl.github.io/voicelink-demo/">Open demo</a> · <a href="https://github.com/kodujemyitpl/voicelink-demo">Repository</a>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/kodujemyitpl/RoasForge">RoasForge ↗</a></h3>
-      <p><b>Concept · E-commerce</b></p>
-      <p>What would an ad budget recommendation look like if it started with store profit? The proposal keeps a human in charge of Google and Meta campaign changes.</p>
-      <a href="https://github.com/kodujemyitpl/RoasForge#readme">Read the concept</a>
-    </td>
-  </tr>
-</table>
+## Have a project in mind?
 
-## Work with me on the lab
-
-A useful bug report can be as small as a browser version, a timestamp and what changed after a seek. I welcome reports in **English or Polish**. Please keep private recordings and personal data off public issues.
-
-[Report a bug](https://github.com/kodujemyitpl/ClaimReel/issues/new/choose) &nbsp;·&nbsp; [Contribute code](https://github.com/kodujemyitpl/ClaimReel/blob/main/CONTRIBUTING.md) &nbsp;·&nbsp; [See automated checks](https://github.com/kodujemyitpl/ClaimReel/actions/workflows/checks.yml) &nbsp;·&nbsp; [Report a security issue privately](https://github.com/kodujemyitpl/ClaimReel/security/advisories/new)
+[Email me at **kodujemyit@gmail.com**](mailto:kodujemyit@gmail.com). English or Polish is welcome. A description of one task your team repeats, the systems involved and the decision that needs human approval is enough to start. Please leave out credentials and confidential data.

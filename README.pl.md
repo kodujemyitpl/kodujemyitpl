@@ -1,35 +1,37 @@
-<img src="assets/banner.png" width="100%" alt="Full-stack Developer · TypeScript, React, Node.js, PostgreSQL · Agenci AI i bezpieczne wdrażanie AI w firmach">
+<img src="assets/marcin-slowinski.png" width="100%" alt="Marcin Słowiński · Wdrażanie AI w dużych organizacjach, cyberbezpieczeństwo i aplikacje na zamówienie">
 
-[Otwórz aplikację](https://kodujemyitpl.github.io/ClaimReel/?lang=pl&yt=drOg1MMECHI&t=33) · [Kod źródłowy](https://github.com/kodujemyitpl/ClaimReel) · [Pobierz wersję offline](https://github.com/kodujemyitpl/ClaimReel/releases/latest) · [English](https://github.com/kodujemyitpl)
+<p align="center">
+  <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl">English</a>
+  &nbsp; · &nbsp; <a href="https://warsztatapp.pl/app/?showcase=1">Otwórz demo aplikacji ↗</a>
+</p>
 
-Jako **Full-stack Developer** tworzę aplikacje w **TypeScript** z wykorzystaniem **React, Node.js i PostgreSQL**. Buduję **agentów AI** i pomagam firmom bezpiecznie wdrażać AI.
+Nazywam się **Marcin Słowiński**. Wdrażam AI w dużych organizacjach i tworzę oprogramowanie, które łączy modele językowe z codzienną pracą zespołów. Zajmuję się **cyberbezpieczeństwem IT/OT**, integracją systemów oraz tworzeniem aplikacji webowych i mobilnych.
 
-W projektach sprawdzam, jak wychwycić błędy modelu i które decyzje powinny wymagać zgody człowieka.
+Zanim agent AI dostanie dostęp do firmowego systemu, pytam **co się stanie, jeśli się pomyli?** Od odpowiedzi zależy, jakie dane będzie mógł odczytać, co wolno mu zmienić i kiedy musi poprosić człowieka o zgodę.
 
-## Lie Detector Lab
+## W czym mogę pomóc?
 
-**Czy model może się pomylić, gdy 82% drzew głosuje tak samo?** W [polskim demo](https://kodujemyitpl.github.io/ClaimReel/?lang=pl) wybierz **06 · Prawda**. Już w pierwszej próbce 83 ze 101 drzew błędnie przypisują mówiącemu rolę „kłamstwo”.
+- **Asystent AI do dokumentów firmowych.** Uruchamiam lokalne modele językowe w infrastrukturze organizacji. Zespół może sprawdzić przygotowany projekt pisma, zanim trafi on do systemu.
+- **Agenci AI i automatyzacja procesów.** Łączę aplikacje przez API. Ustalam, jakie czynności agent wykona samodzielnie, które wymagają akceptacji i jak później sprawdzić przebieg operacji.
+- **Audyt bezpieczeństwa aplikacji i środowisk IT/OT.** Analizuję uprawnienia, przepływ danych i zależności między systemami biurowymi i przemysłowymi. Przygotowuję listę poprawek z priorytetami i planem ponownych testów.
+- **Aplikacje na zamówienie.** Projektuję obsługę zleceń, terminarze, obieg dokumentów i raportowanie tak, żeby zespoły mogły korzystać z raz wprowadzonych danych.
 
-[![Lie Detector Lab odtwarza wywiad z Dario Amodeim i pokazuje odczyty głosu oraz postawy](https://raw.githubusercontent.com/kodujemyitpl/ClaimReel/main/docs/preview.png)](https://kodujemyitpl.github.io/ClaimReel/?lang=pl&yt=drOg1MMECHI&t=33)
+## Decyzje techniczne z moich projektów
 
-*Zrzut z działania aplikacji na [wywiadzie 60 Minutes z Dario Amodeim](https://www.youtube.com/watch?v=drOg1MMECHI&t=33s). Wskaźniki pokazują głosy modelu i odsetek klatek z określonym gestem. Żaden nie określa prawdopodobieństwa kłamstwa.*
+**Co się stanie, gdy ktoś zmieni treść po akceptacji?** W prototypie lokalnego asystenta zgoda dotyczy dokładnie tej wersji pisma, którą przeczytał pracownik. Po edycji dokument wraca do weryfikacji. Model nie ma uprawnień do podpisywania ani wysyłania pism.
 
-W Chrome na komputerze [otwórz wywiad](https://kodujemyitpl.github.io/ClaimReel/?lang=pl&yt=drOg1MMECHI&t=33), kliknij **Analizuj film** i udostępnij bieżącą kartę z dźwiękiem. Możesz też otworzyć własne nagranie w [wersji offline](https://github.com/kodujemyitpl/ClaimReel/releases/latest).
+**Kto ustala kwotę płatności?** W jednej z integracji przeniosłem obliczanie kwoty na serwer. Status zamówienia zmienia się po zweryfikowaniu powiadomienia od operatora płatności. Przeglądarka obsługuje formularz zakupu.
 
-| Co Cię interesuje? | Gdzie zajrzeć? |
+**Jak sprawdzić pomysł przed integracją z docelowym systemem?** W obu demonstracjach można przejść przez konkretny dzień pracy.
+
+| Demo | Co możesz sprawdzić |
 | --- | --- |
-| **Głos** | [Kod analizy dźwięku](https://github.com/kodujemyitpl/ClaimReel/blob/main/docs/acoustic.js) oblicza 28 cech dwusekundowej próbki. |
-| **Sylwetka** | [MoveNet i TensorFlow.js](https://github.com/kodujemyitpl/ClaimReel/blob/main/docs/pose.js) śledzą punkty sylwetki. Na zbliżeniach aplikacja może przejść na pomiar ułożenia głowy. |
-| **Fakty** | [Otwórz przykładowy raport](https://kodujemyitpl.github.io/ClaimReel/?lang=pl&view=review) i sprawdź, dlaczego w dziewiątej sekundzie zmienia się podsumowanie. |
-| **Test** | [Zobacz wyniki](https://github.com/kodujemyitpl/ClaimReel/blob/main/MODEL.md) dla 40 osób spoza treningu. Średnia trafność dla obu klas wyniosła **56,9%** w kontrolowanym badaniu z odgrywaniem ról w języku indonezyjskim. |
+| [Aplikacja dla warsztatu](https://warsztatapp.pl/app/?showcase=1) | Otwórz plan dnia, wybierz zlecenie naprawy i zmień jego status. Demo przechowuje zmiany w bieżącej karcie. |
+| [VoiceLink](https://kodujemyitpl.github.io/voicelink-demo/) | Prześledź drogę formularza od pacjenta do rejestracji. Użyj wyłącznie fikcyjnych danych. |
 
-## Pozostałe projekty
+Rozwijam również narzędzia do **diagnostyki urządzeń z Androidem** i testuję lokalne uruchamianie modeli AI. Pracuję głównie w **TypeScript, React, Node.js i PostgreSQL**. Do automatyzacji i testów wykorzystuję też Pythona i Dockera.
 
-- **[VoiceLink](https://kodujemyitpl.github.io/voicelink-demo/)** · Interaktywny prototyp obsługi wizyty z perspektywy pacjenta i rejestracji. Jeśli chcesz przejść przez formularz, użyj wyłącznie fikcyjnych danych. [Repozytorium](https://github.com/kodujemyitpl/voicelink-demo).
-- **[RoasForge](https://github.com/kodujemyitpl/RoasForge)** · Koncepcja narzędzia, które proponuje zmiany kampanii Google i Meta na podstawie zysku sklepu. O wdrożeniu propozycji decyduje człowiek.
+## Porozmawiajmy o Twoim projekcie
 
-## Współpraca
-
-Zgłoszenia przyjmuję po polsku i angielsku. Przy błędzie odtwarzacza podaj wersję przeglądarki, czas nagrania i opis tego, co się stało. Pomiń prywatne pliki i dane osobowe.
-
-[Zgłoś błąd](https://github.com/kodujemyitpl/ClaimReel/issues/new/choose) · [Jak wprowadzić zmianę](https://github.com/kodujemyitpl/ClaimReel/blob/main/CONTRIBUTING.md) · [Testy](https://github.com/kodujemyitpl/ClaimReel/actions/workflows/checks.yml) · [Zgłoś podatność prywatnie](https://github.com/kodujemyitpl/ClaimReel/security/advisories/new)
+Napisz na **[kodujemyit@gmail.com](mailto:kodujemyit@gmail.com)**. Wystarczy opisać jedną powtarzalną czynność, używane systemy i decyzję, którą człowiek musi zatwierdzić. Możesz pisać po polsku lub angielsku. Pomiń poufne dane i hasła.
