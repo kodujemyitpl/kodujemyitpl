@@ -1,7 +1,8 @@
-<img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Strategia AI, zarządzanie ryzykiem, architektura i cyberbezpieczeństwo">
+<a href="https://kodujemyitpl.github.io/kodujemyitpl/pl/"><img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Strategia AI, zarządzanie ryzykiem, architektura i cyberbezpieczeństwo"></a>
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
+  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/pl/">Strona</a>
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl">English profile</a>
   &nbsp; · &nbsp; <a href="OCENA-WDROZENIA-AI.md">Ocena gotowości do wdrożenia AI ↗</a>
 </p>
@@ -27,6 +28,13 @@ Pilotaż w jednej spółce przynosi dobre wyniki. Druga spółka chce uruchomić
 Pozostawiłbym obecny zakres. Rozszerzenie uzależniłbym od ograniczenia uprawnień i testu potwierdzającego, że agent nie może zmienić danych innej spółki. Wyniki pilotażu mówią wiele o jakości modelu. Nie rozstrzygają, czy nowe uprawnienia są właściwe.
 
 [Moje kryteria oceny gotowości do wdrożenia AI](OCENA-WDROZENIA-AI.md) · [English version](AI-DEPLOYMENT-REVIEW.md)
+
+<details>
+<summary>Doświadczenie inżynierskie</summary>
+
+Jako Full-stack Developer pracuję nad kontrolą uprawnień, obsługą płatności, integracjami API i diagnostyką urządzeń z Androidem. Korzystam z TypeScript, React, Node.js, PostgreSQL, Pythona i Dockera. Testuję także lokalne modele językowe i sprawdzam, jak zmiany modelu lub jego uprawnień wpływają na cały system.
+
+</details>
 
 ## Kontakt
 

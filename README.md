@@ -1,7 +1,8 @@
-<img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Enterprise AI strategy, governance, architecture and cybersecurity">
+<a href="https://kodujemyitpl.github.io/kodujemyitpl/"><img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Enterprise AI strategy, governance, architecture and cybersecurity"></a>
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
+  &nbsp; · &nbsp; <a href="https://kodujemyitpl.github.io/kodujemyitpl/">Website</a>
   &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Profil po polsku</a>
   &nbsp; · &nbsp; <a href="AI-DEPLOYMENT-REVIEW.md">AI deployment review ↗</a>
 </p>
@@ -27,6 +28,13 @@ A pilot performs well in one division. A second division wants to use the same a
 I would keep the existing scope, narrow the new permissions and require evidence that the agent cannot cross the division boundary. The original evaluation still tells us something about model quality. It tells us very little about this new operational risk.
 
 [Read my enterprise AI deployment review](AI-DEPLOYMENT-REVIEW.md) · [Polska wersja dokumentu](OCENA-WDROZENIA-AI.md)
+
+<details>
+<summary>Engineering background</summary>
+
+My full-stack work includes application authorization, payment processing, API integration and Android fleet diagnostics. I work with TypeScript, React, Node.js, PostgreSQL, Python and Docker. I also prototype local inference and test how model or permission changes affect the surrounding system.
+
+</details>
 
 ## Contact
 
