@@ -1,37 +1,33 @@
-<img src="assets/marcin-slowinski.png" width="100%" alt="Marcin Słowiński · Enterprise AI, cybersecurity and full-stack development">
+<img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Enterprise AI strategy, governance, architecture and cybersecurity">
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Po polsku</a>
-  &nbsp; · &nbsp; <a href="https://warsztatapp.pl/app/?showcase=1">Try a live demo ↗</a>
+  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl/kodujemyitpl/blob/main/README.pl.md">Profil po polsku</a>
+  &nbsp; · &nbsp; <a href="AI-DEPLOYMENT-REVIEW.md">AI deployment review ↗</a>
 </p>
 
-I’m **Marcin Słowiński**. I deploy AI in large organizations and build the software that connects it to everyday work. My focus is **enterprise AI, cybersecurity and full-stack engineering**.
+**I’m Marcin Słowiński. I lead AI deployments in large organizations.** I work with executive sponsors, business owners, engineering teams and security leaders to decide where AI creates value, how to manage the risk and when a system is ready for production.
 
-One question I ask before giving an AI agent access to a business system is **what should happen if the agent is wrong?** The answer shapes which records it can read, what it can change and when a person must step in.
+My background spans software engineering, infrastructure and **IT/OT cybersecurity**. I stay involved in the technical decisions behind an AI strategy, from the identity an agent uses to the controls that let an operations team stop it.
 
-## What we can build together
+## Enterprise AI leadership
 
-- **An AI assistant for internal documents.** Run a private language model on your infrastructure, connect it to approved data sources and let staff review drafts before they enter the system of record.
-- **AI agents for business processes.** Connect existing applications through APIs. Define what each agent may do, when it needs approval and how the team can review an action afterwards.
-- **A security review before rollout.** Examine application permissions, data flows and dependencies across IT and operational technology (OT). Turn findings into a prioritized plan for fixes and retesting.
-- **Custom web and mobile applications.** Replace repeated data entry with a shared workflow for intake, scheduling, approvals and reporting.
+**Strategy and investment.** I help leadership teams prioritize AI initiatives across business units. Each initiative needs a business owner, a measurable outcome and a clear reason to expand, change direction or stop funding it.
 
-## Engineering decisions from my projects
+**Architecture and integration.** I define which capabilities belong on a shared AI platform and which decisions stay with individual teams. That includes model selection, data boundaries, cloud and on-premises infrastructure, and the authority delegated to AI agents.
 
-**What if someone edits an approved AI draft?** In a local assistant prototype, approval belongs to the exact text the reviewer saw. Changing the text requires a fresh review. The model has no permission to sign or send the document.
+**Security and governance.** I work with security and operations teams to agree on access controls, release criteria, incident response and responsibility for residual risk. Where IT and industrial systems meet, operational continuity is part of the design.
 
-**Who decides the final payment amount?** In a payment integration, I moved the calculation to the server and used verified payment events to update the order. The browser handles the checkout experience.
+**Delivery and adoption.** I coordinate the move from pilot to production, including evaluation, phased rollout, staff readiness and ownership after launch. I track whether the change improves the business process that justified the investment.
 
-**How do you test a workflow before integrating it?** These two public demos use different handoffs. Both interfaces are in Polish.
+## A decision I care about
 
-| Demo | What to try |
-| --- | --- |
-| [Workshop management](https://warsztatapp.pl/app/?showcase=1) | Open today’s schedule, pick a repair order and change its status. The demo keeps changes in the current tab. |
-| [VoiceLink](https://kodujemyitpl.github.io/voicelink-demo/) | Follow a visit form from patient check-in to reception. Use fictional data only. |
+A pilot performs well in one division. A second division wants to use the same agent, but its service account can change records across the entire group. **Would I authorize the rollout?**
 
-I also build **Android device diagnostics** and experiment with local model inference. My core stack is **TypeScript, React, Node.js and PostgreSQL**, with Python and Docker for automation and testing.
+I would keep the existing scope, narrow the new permissions and require evidence that the agent cannot cross the division boundary. The original evaluation still tells us something about model quality. It tells us very little about this new operational risk.
 
-## Have a project in mind?
+[Read my enterprise AI deployment review](AI-DEPLOYMENT-REVIEW.md) · [Polska wersja dokumentu](OCENA-WDROZENIA-AI.md)
 
-[Email me at **kodujemyit@gmail.com**](mailto:kodujemyit@gmail.com). English or Polish is welcome. A description of one task your team repeats, the systems involved and the decision that needs human approval is enough to start. Please leave out credentials and confidential data.
+## Contact
+
+For **enterprise AI leadership, architecture or cybersecurity** inquiries, write to [**kodujemyit@gmail.com**](mailto:kodujemyit@gmail.com). I welcome conversations in English and Polish. A short description of the decision your organization is facing is enough to start.

@@ -1,37 +1,33 @@
-<img src="assets/marcin-slowinski.png" width="100%" alt="Marcin Słowiński · Wdrażanie AI w dużych organizacjach, cyberbezpieczeństwo i aplikacje na zamówienie">
+<img src="assets/enterprise-ai.png" width="100%" alt="Marcin Słowiński · Strategia AI, zarządzanie ryzykiem, architektura i cyberbezpieczeństwo">
 
 <p align="center">
   <strong><a href="mailto:kodujemyit@gmail.com">kodujemyit@gmail.com</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl">English</a>
-  &nbsp; · &nbsp; <a href="https://warsztatapp.pl/app/?showcase=1">Otwórz demo aplikacji ↗</a>
+  &nbsp; · &nbsp; <a href="https://github.com/kodujemyitpl">English profile</a>
+  &nbsp; · &nbsp; <a href="OCENA-WDROZENIA-AI.md">Ocena gotowości do wdrożenia AI ↗</a>
 </p>
 
-Nazywam się **Marcin Słowiński**. Wdrażam AI w dużych organizacjach i tworzę oprogramowanie, które łączy modele językowe z codzienną pracą zespołów. Zajmuję się **cyberbezpieczeństwem IT/OT**, integracją systemów oraz tworzeniem aplikacji webowych i mobilnych.
+**Nazywam się Marcin Słowiński. Kieruję wdrożeniami AI w dużych organizacjach.** Pracuję z zarządami, dyrektorami biznesowymi, zespołami technicznymi i osobami odpowiedzialnymi za bezpieczeństwo. Wspólnie ustalamy, w które zastosowania AI warto inwestować, jakie ryzyko można zaakceptować i kiedy system jest gotowy do pracy na produkcji.
 
-Zanim agent AI dostanie dostęp do firmowego systemu, pytam **co się stanie, jeśli się pomyli?** Od odpowiedzi zależy, jakie dane będzie mógł odczytać, co wolno mu zmienić i kiedy musi poprosić człowieka o zgodę.
+Łączę doświadczenie w inżynierii oprogramowania, infrastrukturze i **cyberbezpieczeństwie IT/OT**. Angażuję się w decyzje techniczne, od wyboru konta, z którego działa agent AI, po mechanizm pozwalający zespołowi operacyjnemu zatrzymać jego działania.
 
-## W czym mogę pomóc?
+## Zakres odpowiedzialności
 
-- **Asystent AI do dokumentów firmowych.** Uruchamiam lokalne modele językowe w infrastrukturze organizacji. Zespół może sprawdzić przygotowany projekt pisma, zanim trafi on do systemu.
-- **Agenci AI i automatyzacja procesów.** Łączę aplikacje przez API. Ustalam, jakie czynności agent wykona samodzielnie, które wymagają akceptacji i jak później sprawdzić przebieg operacji.
-- **Audyt bezpieczeństwa aplikacji i środowisk IT/OT.** Analizuję uprawnienia, przepływ danych i zależności między systemami biurowymi i przemysłowymi. Przygotowuję listę poprawek z priorytetami i planem ponownych testów.
-- **Aplikacje na zamówienie.** Projektuję obsługę zleceń, terminarze, obieg dokumentów i raportowanie tak, żeby zespoły mogły korzystać z raz wprowadzonych danych.
+**Strategia AI i priorytety inwestycyjne.** Pomagam zarządom porównać inicjatywy różnych działów. Dla każdej określamy, kto odpowiada za wynik biznesowy, jak go zmierzymy i kiedy warto rozszerzyć wdrożenie, zmienić kierunek lub zakończyć finansowanie.
 
-## Decyzje techniczne z moich projektów
+**Architektura i integracja systemów.** Ustalam, które funkcje powinna zapewniać wspólna platforma AI, a które decyzje pozostają w poszczególnych zespołach. Obejmuje to dobór modeli, dostęp do danych, infrastrukturę lokalną i chmurową oraz uprawnienia agentów AI.
 
-**Co się stanie, gdy ktoś zmieni treść po akceptacji?** W prototypie lokalnego asystenta zgoda dotyczy dokładnie tej wersji pisma, którą przeczytał pracownik. Po edycji dokument wraca do weryfikacji. Model nie ma uprawnień do podpisywania ani wysyłania pism.
+**Cyberbezpieczeństwo i nadzór nad AI.** Wspólnie z zespołami bezpieczeństwa i utrzymania określam zasady dostępu, warunki uruchomienia systemu, reakcję na incydenty i odpowiedzialność za akceptację ryzyka. Na styku IT i automatyki przemysłowej uwzględniam ciągłość pracy zakładu.
 
-**Kto ustala kwotę płatności?** W jednej z integracji przeniosłem obliczanie kwoty na serwer. Status zamówienia zmienia się po zweryfikowaniu powiadomienia od operatora płatności. Przeglądarka obsługuje formularz zakupu.
+**Prowadzenie wdrożenia.** Koordynuję przejście od pilotażu do produkcji. Obejmuje to ocenę jakości, etapowe uruchomienie, przygotowanie pracowników i przekazanie systemu do utrzymania. Po starcie sprawdzam, czy zmienił się wynik biznesowy, który uzasadniał inwestycję.
 
-**Jak sprawdzić pomysł przed integracją z docelowym systemem?** W obu demonstracjach można przejść przez konkretny dzień pracy.
+## Przykład decyzji wdrożeniowej
 
-| Demo | Co możesz sprawdzić |
-| --- | --- |
-| [Aplikacja dla warsztatu](https://warsztatapp.pl/app/?showcase=1) | Otwórz plan dnia, wybierz zlecenie naprawy i zmień jego status. Demo przechowuje zmiany w bieżącej karcie. |
-| [VoiceLink](https://kodujemyitpl.github.io/voicelink-demo/) | Prześledź drogę formularza od pacjenta do rejestracji. Użyj wyłącznie fikcyjnych danych. |
+Pilotaż w jednej spółce przynosi dobre wyniki. Druga spółka chce uruchomić tego samego agenta, ale jej konto techniczne może zmieniać dane całej grupy. **Czy zgodziłbym się na rozszerzenie wdrożenia?**
 
-Rozwijam również narzędzia do **diagnostyki urządzeń z Androidem** i testuję lokalne uruchamianie modeli AI. Pracuję głównie w **TypeScript, React, Node.js i PostgreSQL**. Do automatyzacji i testów wykorzystuję też Pythona i Dockera.
+Pozostawiłbym obecny zakres. Rozszerzenie uzależniłbym od ograniczenia uprawnień i testu potwierdzającego, że agent nie może zmienić danych innej spółki. Wyniki pilotażu mówią wiele o jakości modelu. Nie rozstrzygają, czy nowe uprawnienia są właściwe.
 
-## Porozmawiajmy o Twoim projekcie
+[Moje kryteria oceny gotowości do wdrożenia AI](OCENA-WDROZENIA-AI.md) · [English version](AI-DEPLOYMENT-REVIEW.md)
 
-Napisz na **[kodujemyit@gmail.com](mailto:kodujemyit@gmail.com)**. Wystarczy opisać jedną powtarzalną czynność, używane systemy i decyzję, którą człowiek musi zatwierdzić. Możesz pisać po polsku lub angielsku. Pomiń poufne dane i hasła.
+## Kontakt
+
+Jeśli szukasz osoby, która **poprowadzi wdrożenie AI, zaprojektuje architekturę lub oceni ryzyko technologiczne**, napisz na [**kodujemyit@gmail.com**](mailto:kodujemyit@gmail.com). Na początek wystarczy kilka zdań o decyzji, przed którą stoi organizacja. Możemy rozmawiać po polsku lub angielsku.
